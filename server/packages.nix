@@ -11,6 +11,11 @@ let
   });
 in
 {
+  programs.java = {
+    enable = true;
+    package = pkgs.zulu25;
+  };
+
   environment.systemPackages = with pkgs; [
     atuin
     bitwarden-cli
@@ -69,6 +74,5 @@ in
     xwayland-satellite
     yarn
     zoxide
-    zulu25
   ];
 }

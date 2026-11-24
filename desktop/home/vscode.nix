@@ -75,7 +75,6 @@ in
     # Tools the extensions call out to
     nixd
     nixfmt
-    jdk
     clang-tools
     gcc
     gdb

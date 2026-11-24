@@ -101,8 +101,6 @@
         $HOME/.local/bin
         $HOME/bin
         $HOME/.deno/bin
-        $HOME/.jdks/azul-26.0.2/bin
-        $HOME/.jdks/azul-25.0.4/bin
         $path
       )
       export PATH

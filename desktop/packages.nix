@@ -38,6 +38,11 @@ in
 
   programs.nix-ld.enable = true;
 
+  programs.java = {
+    enable = true;
+    package = pkgs.zulu25;
+  };
+
   programs.gnupg.agent = {
     enable = true;
     pinentryPackage = pkgs.pinentry-gnome3;
@@ -118,6 +123,5 @@ in
     xwayland-satellite
     zellij
     zoxide
-    zulu25
   ];
 }

@@ -56,5 +56,7 @@
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
+    # The ESP is only 1 GiB; without a limit every generation piles up there until it's full.
+    configurationLimit = 10;
   };
 }

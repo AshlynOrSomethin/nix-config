@@ -123,5 +123,6 @@ in
     xwayland-satellite
     zellij
     zoxide
+    t3code
   ];
 }

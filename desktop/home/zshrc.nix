@@ -120,6 +120,9 @@
       )
       export PATH
 
+      # --- Secrets (kept outside the repo) ---
+      [ -f ~/.config/anthropic/key ] && export ANTHROPIC_API_KEY="''$(cat ~/.config/anthropic/key)"
+
       if [[ -d "$HOME/.zsh/completions" ]]; then
         fpath=("$HOME/.zsh/completions" $fpath)
       fi

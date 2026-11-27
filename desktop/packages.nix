@@ -55,6 +55,7 @@ in
     btop
     cargo
     comma
+    claude-code
     delta
     direnv
     doggo
@@ -116,6 +117,7 @@ in
     sshfs
     systemctl-tui
     tealdeer
+    t3code
     watchexec
     wget
     wl-clipboard
@@ -123,6 +125,5 @@ in
     xwayland-satellite
     zellij
     zoxide
-    t3code
   ];
 }

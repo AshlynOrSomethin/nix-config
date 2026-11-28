@@ -76,11 +76,11 @@ in {
 
   environment.systemPackages = [
     # C/C++ tools
-    clang-tools
-    gcc
-    gdb
-    cmake
-    gnumake
+    pkgs.clang-tools
+    pkgs.gcc
+    pkgs.gdb
+    pkgs.cmake
+    pkgs.gnumake
 
     # VS Code with extensions
     vscode

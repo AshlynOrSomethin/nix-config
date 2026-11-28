@@ -107,6 +107,7 @@ in
     nodejs
     nvd
     ollama-cpu
+    opencode
     overskride
     ouch
     pay-respects

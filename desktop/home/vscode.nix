@@ -75,9 +75,10 @@ in {
   };
 
   environment.systemPackages = [
-    # Tools the extensions call out to
-    nixd
+    # Nix tools
     nixfmt
+
+    # C/C++ tools
     clang-tools
     gcc
     gdb

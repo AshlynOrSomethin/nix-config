@@ -54,6 +54,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    alpaca
     atuin
     bat
     bitwarden-cli

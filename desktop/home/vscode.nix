@@ -6,12 +6,16 @@ let
   marketplace =
     (pkgs.nix-vscode-extensions.forVSCodeVersion pkgs.vscode.version).vscode-marketplace;
 
-  # Workaround for nixpkgs#573021: the asar repack drops the executable bit
-  # on Copilot's bundled runtime. Remove once the fix is merged.
+  # Workarounds for Copilot's bundled native runtime:
+  #  - nixpkgs#573021: the asar repack drops the executable bit.
+  #  - It dlopen()s libssl.so.3/libcrypto.so.3 for native TLS certs, but it's
+  #    patched to Nix's glibc (so nix-ld doesn't apply) and its rpath lacks
+  #    openssl. Add openssl to its rpath.
   vscodeFixed = pkgs.vscode.overrideAttrs (old: {
+    # autoPatchelfHook rewrites rpaths after postFixup, so use its own option.
+    appendRunpaths = (old.appendRunpaths or [ ]) ++ [ "${pkgs.lib.getLib pkgs.openssl}/lib" ];
     postFixup = (old.postFixup or "") + ''
-      rt="$out/lib/vscode/resources/app/node_modules.asar.unpacked/@github/copilot-sdk-linux-x64/prebuilds/linux-x64/copilot-runtime"
-      if [ -f "$rt" ]; then chmod +x "$rt"; fi
+      find "$out/lib/vscode/resources/app" -type f -name copilot-runtime -exec chmod +x {} +
     '';
   });
 in

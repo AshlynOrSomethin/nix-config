@@ -60,6 +60,11 @@
     };
   };
 
+  services.ollama = {
+    enable = true;
+    loadModels = [ "gpt-oss:120b" ];
+  };
+
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {

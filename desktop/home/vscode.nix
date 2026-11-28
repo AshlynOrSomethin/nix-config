@@ -75,9 +75,6 @@ in {
   };
 
   environment.systemPackages = [
-    # Nix tools
-    nixfmt
-
     # C/C++ tools
     clang-tools
     gcc

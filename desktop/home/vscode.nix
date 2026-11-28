@@ -61,7 +61,7 @@ let
       marketplace."1dot75cm".rpmspec
 
       # Ships a native debugger binary, so use the NixOS-patched build
-      vscode-extensions.vadimcn.vscode-lldb
+      marketplace.vadimcn.vscode-lldb
     ];
   };
 

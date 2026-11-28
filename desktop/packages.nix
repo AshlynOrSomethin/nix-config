@@ -106,6 +106,7 @@ in
     nix-tree
     nodejs
     nvd
+    ollama-cpu
     overskride
     ouch
     pay-respects

@@ -26,6 +26,13 @@
   services.blueman.enable = true;
   services.ollama = {
     enable = true;
+    user = "ashlyn";
+    group = "users";
+    home = "/home/ashlyn";
+    models = "/home/ashlyn/.ollama/models";
+    environmentVariables = {
+      OLLAMA_CONTEXT_LENGTH = "32768";
+    };
   };
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;

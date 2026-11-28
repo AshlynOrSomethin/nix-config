@@ -37,6 +37,11 @@ in
   xdg.portal.config.umbriel."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
 
   programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    openssl
+    stdenv.cc.cc.lib
+    zlib
+  ];
 
   programs.java = {
     enable = true;

@@ -46,6 +46,8 @@
     (discord.override {
       withVencord = true;
     })
+    yt-dlp
+    yt-dlg
     inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
     #inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein
     papirus-icon-theme

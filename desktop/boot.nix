@@ -6,6 +6,7 @@
   boot.initrd.kernelModules = [ "amdgpu" ];
 
   services.bootvine.enable = true;
+  services.bootvine.kmscon.enable = false;
   boot.consoleLogLevel = 3;
   boot.kernelParams = [
     "quiet"

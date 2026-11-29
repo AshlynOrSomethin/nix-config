@@ -21,7 +21,7 @@
       output = {
         "DVI-D-1" = {
           mode = "1280x1024@75.025";
-          position = [ 0 0 ];
+          position = [ 0 341 ];
         };
         "HDMI-A-1" = {
           mode = "1920x1080@164.990";

@@ -21,6 +21,7 @@
   security.pam.services.cosmic-greeter.enableGnomeKeyring = true;
   security.polkit.enablePkexecWrapper = true;
   services.udisks2.enable = true;
+  services.input-remapper.enable = true;
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="block", KERNEL=="sr*", ENV{ID_VENDOR_ID}=="05ac", ENV{ID_MODEL_ID}=="1500", TAG+="systemd", ENV{SYSTEMD_WANTS}+="apple-superdrive-wake@%k.service"
   '';

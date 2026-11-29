@@ -33,6 +33,7 @@
 
   home.packages = with pkgs; [
     bitwarden-desktop
+    input-remapper
     pear-desktop
     peazip
     pavucontrol

@@ -56,6 +56,7 @@ in
     nix-tree
     nodejs
     nvd
+    opencode
     pay-respects
     procs
     python3

@@ -60,9 +60,20 @@
     };
   };
 
-  services.ollama = {
-    enable = true;
-    loadModels = [ "gpt-oss:120b" ];
+  systemd.services.llama-ple = {
+    description = "llama.cpp Qwen3.8 Flash Next UD-IQ3_XXS with PLE";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      Type = "simple";
+      WorkingDirectory = "/var/lib/strata/models";
+      User = "ashlyn";
+      Group = "users";
+      ExecStart = "${pkgs.llama-cpp}/bin/llama-server --model /var/lib/strata/models/Qwen3.8-Flash-Next-UD-IQ3_XXS-00001-of-00004.gguf --ple /var/lib/strata/models/PLE_flash_IQ4_NL.gguf --ctx-size 65536 --host 127.0.0.1 --port 36530 --alias qwen3.8-flash-next-125b-udiq3xxs --n-gpu-layers 0 --threads 32 --threads-batch 32 --parallel 1 --n-predict 8192 --no-webui";
+      Restart = "on-failure";
+      RestartSec = "10";
+      LimitNOFILE = "1048576";
+    };
   };
 
   services.pulseaudio.enable = false;

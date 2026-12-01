@@ -60,6 +60,22 @@
     };
   };
 
+  systemd.services.llama-gemma4 = {
+    description = "llama.cpp Gemma4 26B-A4B Balanced";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      Type = "simple";
+      WorkingDirectory = "/var/lib/strata/models/gemma4-balanced";
+      User = "ashlyn";
+      Group = "users";
+      ExecStart = "${pkgs.llama-cpp}/bin/llama-server --model /var/lib/strata/models/gemma4-balanced/Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-Q8_K_P.gguf --mmproj /var/lib/strata/models/gemma4-balanced/mmproj-Gemma4-26B-A4B-Uncensored-HauhauCS-Balanced-f16.gguf --jinja --chat-template-kwargs '{\"enable_thinking\":false}' --ctx-size 32768 --host 127.0.0.1 --port 36530 --alias gemma4-26b-a4b --n-gpu-layers 0 --threads 32 --threads-batch 32 --parallel 1 --n-predict 8192 --no-webui";
+      Restart = "on-failure";
+      RestartSec = "10";
+      LimitNOFILE = "1048576";
+    };
+  };
+
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {

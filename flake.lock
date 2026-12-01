@@ -1080,11 +1080,11 @@
     "satty": {
       "flake": false,
       "locked": {
-        "lastModified": 1796070462,
-        "narHash": "sha256-eBBQtoq6+MQ9gPu35j1CSUP5WjDTJYSIo7Ky1HjaZkU=",
+        "lastModified": 1796106771,
+        "narHash": "sha256-df7cAxqqF/H7T0ObTyx1EYXMNB+PSNac/JZofFpwthE=",
         "owner": "Satty-org",
         "repo": "Satty",
-        "rev": "4c39ec8a6656c657608bca4084d7960b052a4efd",
+        "rev": "6a110fda4ba2bbf3a54e7a1d78dd20c8023e2fac",
         "type": "github"
       },
       "original": {

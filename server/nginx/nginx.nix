@@ -3,6 +3,8 @@
 {
   # Vhosts retain the backup's web roots and upstreams; restore those separately.
   # Pelican uses the existing NixOS runtime directory and PHP-FPM pool.
+  security.acme.acceptTerms = true;
+
   imports = [
     ./adguard.nix
     ./archive.nix
@@ -67,6 +69,7 @@
   services.nginx = {
     # TLS files stay outside the Nix store; nginx needs read access to them.
     additionalModules = [ pkgs.nginxModules.fancyindex ];
+    mapHashBucketSize = 128;
     workerProcesses = "auto";
     eventsConfig = ''
       worker_connections 1024;

@@ -7,9 +7,41 @@ let
     src = ./chat-body-logger;
     vendorHash = null;
   };
+  sillyTavernConfig = pkgs.writeText "sillytavern-config.yaml" ''
+    listen: false
+    port: 36532
+    whitelistMode: false
+    enableUserAccounts: true
+    enableDiscreetLogin: true
+    sessionTimeout: 86400
+    sso:
+      authentikAuth: true
+      trustedProxies:
+        - 127.0.0.1
+        - ::1
+    hostWhitelist:
+      enabled: true
+      scan: true
+      hosts:
+        - chat.pulsar.ltd
+    forwardedHeaders:
+      xRealIp: true
+      xForwardedFor: true
+    rateLimiting:
+      preferRealIpHeader: true
+    privateAddressWhitelist:
+      enabled: true
+      allowUnresolvedHosts: false
+      allowedRanges:
+        - '127.0.0.0/8'
+        - '::1/128'
+  '';
 in
 {
-  imports = [ ./nginx/nginx.nix ];
+  imports = [
+    ./nginx/nginx.nix
+    ./nginx/sillytavern.nix
+  ];
 
   services.nginx.enable = true;
 
@@ -103,6 +135,41 @@ in
       NoNewPrivileges = true;
       PrivateTmp = true;
       ProtectSystem = "strict";
+    };
+  };
+
+  users.groups.sillytavern = { };
+  users.users.sillytavern = {
+    isSystemUser = true;
+    group = "sillytavern";
+    home = "/var/lib/sillytavern";
+    createHome = true;
+  };
+
+  systemd.services.sillytavern = {
+    description = "SillyTavern roleplay web interface";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "network.target" ];
+    serviceConfig = {
+      Type = "simple";
+      User = "sillytavern";
+      Group = "sillytavern";
+      StateDirectory = "sillytavern";
+      StateDirectoryMode = "0700";
+      WorkingDirectory = "/var/lib/sillytavern";
+      Environment = [
+        "HOME=/var/lib/sillytavern"
+        "NODE_ENV=production"
+      ];
+      ExecStartPre = "${pkgs.coreutils}/bin/install -D -m 0600 ${sillyTavernConfig} /var/lib/sillytavern/.local/share/SillyTavern/config.yaml";
+      ExecStart = "${pkgs.sillytavern}/bin/sillytavern";
+      Restart = "on-failure";
+      RestartSec = "5";
+      UMask = "0077";
+      NoNewPrivileges = true;
+      PrivateTmp = true;
+      ProtectSystem = "strict";
+      ProtectHome = true;
     };
   };
 

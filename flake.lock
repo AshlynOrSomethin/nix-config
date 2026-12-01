@@ -27,11 +27,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796124223,
-        "narHash": "sha256-4pWCbizit5hKSwW+gXAVaQ5iM1bkhTC077/2of25lH8=",
+        "lastModified": 1796127354,
+        "narHash": "sha256-3zpLJFWBQTt13cQSi7naZW3sy+OzD3hmfRvTHmu7C4E=",
         "ref": "refs/heads/main",
-        "rev": "3394d899e5d9c6f47a139b86b7136bb172573005",
-        "revCount": 166,
+        "rev": "c363eb70cab0c7aa52e539624fa056519d05d18d",
+        "revCount": 167,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/bootvine"
       },

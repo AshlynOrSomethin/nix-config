@@ -1,5 +1,13 @@
 { pkgs, inputs, ... }:
 
+let
+  chatBodyLogger = pkgs.buildGoModule {
+    pname = "llama-chat-body-logger";
+    version = "1.0.0";
+    src = ./chat-body-logger;
+    vendorHash = null;
+  };
+in
 {
   imports = [ ./nginx/nginx.nix ];
 
@@ -73,6 +81,28 @@
       Restart = "on-failure";
       RestartSec = "10";
       LimitNOFILE = "1048576";
+    };
+  };
+
+  systemd.services.llama-chat-body-logger = {
+    description = "OpenAI-compatible chat body logger";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "llama-gemma4.service" ];
+    requires = [ "llama-gemma4.service" ];
+    serviceConfig = {
+      Type = "simple";
+      User = "ashlyn";
+      Group = "users";
+      ExecStart = "${chatBodyLogger}/bin/chat-body-logger";
+      Restart = "on-failure";
+      RestartSec = "2";
+      LogsDirectory = "strata-chat";
+      LogsDirectoryMode = "0700";
+      Environment = "CHAT_BODY_LOG_DIR=/var/log/strata-chat";
+      UMask = "0077";
+      NoNewPrivileges = true;
+      PrivateTmp = true;
+      ProtectSystem = "strict";
     };
   };
 

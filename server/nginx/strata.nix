@@ -13,7 +13,7 @@
 
   services.nginx.virtualHosts."pulsar.ltd".locations."/v1/" = {
     priority = 200;
-    proxyPass = "http://127.0.0.1:36530";
+    proxyPass = "http://127.0.0.1:36531";
     proxyWebsockets = true;
     extraConfig = ''
       add_header X-Frame-Options SAMEORIGIN;

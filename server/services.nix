@@ -14,11 +14,6 @@ let
     enableUserAccounts: true
     enableDiscreetLogin: true
     sessionTimeout: 86400
-    sso:
-      authentikAuth: true
-      trustedProxies:
-        - 127.0.0.1
-        - ::1
     hostWhitelist:
       enabled: true
       scan: true

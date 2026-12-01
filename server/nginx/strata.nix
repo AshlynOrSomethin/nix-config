@@ -52,6 +52,20 @@
   services.nginx.virtualHosts."pulsar.ltd".locations."= /v1" = {
     priority = 200;
     extraConfig = ''
+      add_header X-Frame-Options SAMEORIGIN;
+      add_header X-Content-Type-Options nosniff;
+      add_header X-XSS-Protection "1; mode=block";
+      add_header Referrer-Policy no-referrer-when-downgrade;
+      add_header Access-Control-Allow-Origin $strata_cors_origin always;
+      add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
+      add_header Access-Control-Allow-Headers "Authorization, Content-Type" always;
+      add_header Access-Control-Max-Age 86400 always;
+      add_header Vary Origin always;
+
+      if ($request_method = OPTIONS) {
+        return 204;
+      }
+
       if ($strata_api_key_valid = 0) {
         return 401;
       }

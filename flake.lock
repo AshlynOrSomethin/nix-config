@@ -1102,11 +1102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796045020,
-        "narHash": "sha256-DO43tYsK6MmqKmsbmbF+shNqGLUQavYRkBwNnbrDfK8=",
+        "lastModified": 1796118450,
+        "narHash": "sha256-WbSlJBarWnwScPiWlogzzKa2td6Ac0mXlOOAvxhU9dM=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "cafeac166b1eedacbe01bff98297a9bd1e94140a",
+        "rev": "181b105b5dd230e4549f980d3292f94e95fca263",
         "type": "github"
       },
       "original": {

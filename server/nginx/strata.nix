@@ -16,7 +16,10 @@
     proxyPass = "http://127.0.0.1:36530";
     proxyWebsockets = true;
     extraConfig = ''
-      add_header_inherit merge;
+      add_header X-Frame-Options SAMEORIGIN;
+      add_header X-Content-Type-Options nosniff;
+      add_header X-XSS-Protection "1; mode=block";
+      add_header Referrer-Policy no-referrer-when-downgrade;
       add_header Access-Control-Allow-Origin $strata_cors_origin always;
       add_header Access-Control-Allow-Methods "GET, POST, OPTIONS" always;
       add_header Access-Control-Allow-Headers "Authorization, Content-Type" always;

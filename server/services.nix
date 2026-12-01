@@ -23,7 +23,7 @@ let
       enabled: true
       scan: true
       hosts:
-        - chat.pulsar.ltd
+        - tavern.pulsar.ltd
     forwardedHeaders:
       xRealIp: true
       xForwardedFor: true

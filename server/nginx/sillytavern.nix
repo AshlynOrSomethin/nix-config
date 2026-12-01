@@ -7,8 +7,8 @@ let
   '';
 in
 {
-  services.nginx.virtualHosts."chat.pulsar.ltd-http" = {
-    serverName = "chat.pulsar.ltd";
+  services.nginx.virtualHosts."tavern.pulsar.ltd-http" = {
+    serverName = "tavern.pulsar.ltd";
     http2 = false;
     listen = [
       { addr = "0.0.0.0"; port = 80; ssl = false; }
@@ -18,8 +18,8 @@ in
     '';
   };
 
-  services.nginx.virtualHosts."chat.pulsar.ltd" = {
-    serverName = "chat.pulsar.ltd";
+  services.nginx.virtualHosts."tavern.pulsar.ltd" = {
+    serverName = "tavern.pulsar.ltd";
     http2 = true;
     onlySSL = true;
     sslCertificate = "/etc/ssl/pulsar.ltd/pulsar.ltd.pem";

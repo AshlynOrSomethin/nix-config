@@ -1,11 +1,12 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Vhosts retain the backup's web roots and upstreams; restore those separately.
   # Pelican uses the existing NixOS runtime directory and PHP-FPM pool.
   security.acme.acceptTerms = true;
 
-  systemd.services.nginx-config-reload.after = [ "nginx.service" ];
+  # Nginx waits for ACME certificates and ACME reloads it directly.
+  systemd.services.nginx-config-reload.wantedBy = lib.mkForce [ ];
 
   imports = [
     ./adguard.nix

@@ -35,13 +35,6 @@
   services.fprintd.enable = true;
   services.printing.enable = true;
   services.blueman.enable = true;
-  services.ollama = {
-    enable = true;
-    environmentVariables = {
-      OLLAMA_CONTEXT_LENGTH = "32768";
-      OLLAMA_KEEP_ALIVE = "3h";
-    };
-  };
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {

@@ -106,7 +106,6 @@ in
     nix-tree
     nodejs
     nvd
-    ollama-cpu
     opencode
     overskride
     ouch

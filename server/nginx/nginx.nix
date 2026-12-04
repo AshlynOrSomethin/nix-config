@@ -58,7 +58,6 @@
     ./spacebar.nix
     ./speedtest.nix
     ./spotify.nix
-    ./strata.nix
     ./ssh.nix
     ./vaultwarden.nix
     ./webmin.nix

@@ -47,11 +47,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796386900,
-        "narHash": "sha256-aqZj3+f+CswpTXjzXBLUiVPN7cVuiSKwt0MehuZ762I=",
+        "lastModified": 1796396103,
+        "narHash": "sha256-gORNKf+hSzSvlRwJCXwv9oum1SJqfD3WaBgOv6b8Bcs=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "205ee21c713b3864e1a47d8cbf0716d18c450486",
+        "rev": "4eb0b2f5e7ce2d8e22736bb5451e2214235be5a1",
         "type": "github"
       },
       "original": {
@@ -1003,11 +1003,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796386062,
-        "narHash": "sha256-GckfZOXP/HdCbRggE0d0KGGg8LjYOxf6yoCsRRa11as=",
+        "lastModified": 1796392995,
+        "narHash": "sha256-nemFw+Z1dOXDqE3XIHjBdEbcKGtotoepMbiHM+UV6r8=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "7e1f601e843324f0b70ec1e1e77763cb61bc61a9",
+        "rev": "42d7fc725e2aea0c76c3d55c5a400a878f8aa751",
         "type": "github"
       },
       "original": {
@@ -1102,11 +1102,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796346259,
-        "narHash": "sha256-rD8tTuxLt7kq/7oP5jGvOIKWfe/NqCBINufRKbXu/ew=",
+        "lastModified": 1796397622,
+        "narHash": "sha256-s6xrghO5QdhXWoAi71TNTSm/0J/fIhvBqXUIkd8B3E0=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "b111b9e3ff631a238193ceaf58a1c461d52f2c15",
+        "rev": "298228bc332bb4cb38cb18b66b9ed15b9ee42195",
         "type": "github"
       },
       "original": {

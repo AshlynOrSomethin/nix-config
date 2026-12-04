@@ -41,11 +41,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     jj = {
       url = "github:jj-vcs/jj";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -154,7 +149,7 @@
         home = ./desktop/home/home.nix;
         extraModules = [
           inputs.bootvine.nixosModules.default
-          inputs.lanzaboote.nixosModules.lanzaboote
+          chaotic.nixosModules.cachyos-eac
           inputs.umbriel.nixosModules.default
           dms.nixosModules.dank-material-shell
           qylock.nixosModules.default

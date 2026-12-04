@@ -23,7 +23,7 @@ let
 
     eac_entry="$("$bootctl" --esp-path="$esp" list --json=short \
       | ${pkgs.jq}/bin/jq -er '
-        [.[] | select(.title | startswith("NixOS (eac)"))]
+        [.[] | select((.title // "") | startswith("NixOS (eac)"))]
         | max_by(.version | tonumber)
         | .id
       ')"
@@ -33,7 +33,7 @@ let
         .[]
         | select(
           (.type == "type1" or .type == "type2")
-          and (.title | startswith("NixOS (eac)") | not)
+          and ((.title // "") | startswith("NixOS (eac)") | not)
         )
         | .id
       ')"

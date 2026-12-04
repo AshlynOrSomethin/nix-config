@@ -816,11 +816,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796242347,
-        "narHash": "sha256-tdRvGaMbPlQc8Vegp2YaK2UEHQxPW5Q6UMcFMUpNP6Y=",
+        "lastModified": 1796384182,
+        "narHash": "sha256-jC+7c1LLiQSIExwXulQSO21SCH3FabbwwWQzuHJUnqg=",
         "owner": "AshlynOrSomethin",
         "repo": "nix-pelican-panel",
-        "rev": "9be8d6d8692612e6c3093cb47188b1d691dc5d18",
+        "rev": "c054ae4eda0dedc1b810b5661081cedb1b503a40",
         "type": "github"
       },
       "original": {
@@ -875,11 +875,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796308122,
-        "narHash": "sha256-XSYUx9JUDtQvoHCXm6pkY8eF7iw/PvP5WuL2hAVtOzk=",
+        "lastModified": 1796382639,
+        "narHash": "sha256-riXrBbbxXHBLMSQZPuKFNjpK3jj+1+YHl3BY4wJj+Mw=",
         "owner": "prismlauncher",
         "repo": "PrismLauncher",
-        "rev": "c45e6663eb54a089af0c74e49eaff3eac667d35c",
+        "rev": "e53afa1bab14c2b83cbb67affe2dcbb9307eb2d0",
         "type": "github"
       },
       "original": {
@@ -1102,11 +1102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796313627,
-        "narHash": "sha256-EBXZhd77+iYRdqeZnf5SQQdqi/zuIPz/pki63wjscG0=",
+        "lastModified": 1796384249,
+        "narHash": "sha256-/va3xPb7ofD/buE0rcGQG45hrU9YZPZw4M3xQkcI0Cw=",
         "owner": "ViceVerse-cz",
         "repo": "Serein",
-        "rev": "11dc638fe5d5cd688a1197278d95c1d220bc3d77",
+        "rev": "046a9e477842fdd505d41e0de1ed1dde2f35d62b",
         "type": "github"
       },
       "original": {

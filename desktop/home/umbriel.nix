@@ -20,7 +20,8 @@
 
       window_rule = [
         {
-          match.content_type = "game";
+          match.app_id = "^steam_app_0$";
+          match.title = "^Fortnite\\s*$";
           default_fullscreen = true;
         }
       ];

@@ -5,6 +5,8 @@
   # Pelican uses the existing NixOS runtime directory and PHP-FPM pool.
   security.acme.acceptTerms = true;
 
+  systemd.services.nginx-config-reload.after = [ "nginx.service" ];
+
   imports = [
     ./adguard.nix
     ./archive.nix

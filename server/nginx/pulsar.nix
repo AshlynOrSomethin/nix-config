@@ -1,7 +1,7 @@
 { config, pkgs, ... }:
 
 let
-  target = "https://www.google.com/search?num=10&udm=2&fbs=ACAhTvwdifjn2dKXmjtOfBxVFl_ktMtvkASABQlA7v7lCpSntsAHB--Y9hqkvl5oJmLRSEBoUgPFUik39xr-4g_PSsvpzg4cVpH_j3oXdff2_CHwLJewrt1twQ24SdD_-kW6TBu8J2zIXKiPnGmXc14smQIaVsKtUOmQZYIE4dR8S9HskE-AC3FnR_m6qXaPGPXE88c8tLn3UFpXbnqnBRzmqHmWEi1P1Q&q=SEX+FEMALE+POV+COCK+SUCKING&sa=X";
+  target = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROutSM0llXeSMRUPCenshNjvJGChk61g8mVvzImzRYGefpYRQDul6WMgg&s=10";
 in
 {
   services.nginx.virtualHosts."pulsar.ltd-http" = {

@@ -2,12 +2,6 @@
 
 let
   kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-  kernel = kernelPackages.kernel.overrideAttrs (old: {
-    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.kmod ];
-    postInstall = (old.postInstall or "") + ''
-      depmod -b "$out" ${kernelPackages.kernel.modDirVersion}
-    '';
-  });
   eacBootEntryCleanup = pkgs.writeShellScript "eac-boot-entry-cleanup" ''
     set -euo pipefail
 
@@ -52,8 +46,7 @@ in
     pkgs.linux_cachyos-eac-bin.enroll
   ];
 
-  # The binary kernel ships modules without the index needed by NixOS initrds.
-  boot.kernelPackages = kernelPackages.extend (_final: _prev: { inherit kernel; });
+  boot.kernelPackages = kernelPackages;
   boot.initrd.kernelModules = [ "amdgpu" ];
 
   services.bootvine.enable = true;

@@ -51,6 +51,7 @@
     ./plex.nix
     ./portainer.nix
     ./proxmox.nix
+    ./pulsar.nix
     ./qbittorrent.nix
     ./radarr.nix
     ./repo.nix

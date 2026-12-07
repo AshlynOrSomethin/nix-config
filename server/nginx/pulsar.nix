@@ -9,6 +9,7 @@ in
     http2 = false;
     listen = [
       { addr = "0.0.0.0"; port = 80; ssl = false; }
+      { addr = "[::]"; port = 80; ssl = false; }
     ];
     locations."/".return = "302 ${target}";
   };
@@ -21,6 +22,7 @@ in
     onlySSL = true;
     listen = [
       { addr = "0.0.0.0"; port = 443; ssl = true; }
+      { addr = "[::]"; port = 443; ssl = true; }
     ];
     locations."/".return = "302 ${target}";
   };

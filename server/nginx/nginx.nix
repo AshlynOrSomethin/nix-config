@@ -42,8 +42,6 @@
     ./media.nix
     ./monopoly.nix
     ./nextcloud.nix
-    ./onlyhit.nix
-    ./onlyhitmc.nix
     ./paste.nix
     ./pelican.nix
     ./php.nix

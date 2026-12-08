@@ -43,9 +43,13 @@ in
     libxkbcommon
     openssl
     stdenv.cc.cc.lib
+    vulkan-loader
     wayland
     zlib
   ];
+
+  environment.sessionVariables.VK_DRIVER_FILES =
+    "/run/opengl-driver/share/vulkan/icd.d";
 
   programs.java = {
     enable = true;

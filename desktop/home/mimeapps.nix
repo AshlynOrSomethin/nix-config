@@ -56,7 +56,7 @@
       "text/html" = "firefox.desktop";
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
-      "x-scheme-handler/discord" = "vesktop.desktop";
+      "x-scheme-handler/discord" = "com.discord.libdiscord.desktop";
       "x-scheme-handler/bitwarden" = "bitwarden.desktop";
       "x-scheme-handler/lunarclient" = "lunarclient.desktop";
     };

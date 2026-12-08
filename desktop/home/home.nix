@@ -1,4 +1,30 @@
 { config, lib, pkgs, inputs, ... }:
+let
+  sunbirdDiscordInstaller = pkgs.writeShellApplication {
+    name = "sunbird-discord-install";
+    runtimeInputs = with pkgs; [
+      bash
+      brotli
+      coreutils
+      curl
+      findutils
+      gawk
+      gnugrep
+      gnused
+      gnutar
+      gzip
+      util-linux
+    ];
+    text = ''
+      installer="$(mktemp)"
+      trap 'rm -f "$installer"' EXIT
+      curl -fsSL --proto '=https' --tlsv1.2 \
+        -o "$installer" \
+        https://assets.sunbird.tools/plugins/install-discord.sh
+      sh "$installer" "$@"
+    '';
+  };
+in
 {
   home.stateVersion = "26.05";  # match your NixOS stateVersion
   imports = [
@@ -40,13 +66,11 @@
     pipeweaver
     qbittorrent
     vesktop
+    sunbirdDiscordInstaller
     wineWow64Packages.fonts
     (wineWow64Packages.waylandFull.override { wineRelease = "staging"; })
     yabridge
     yabridgectl
-    (discord.override {
-      withVencord = true;
-    })
     yt-dlp
     yt-dlg
     inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
@@ -113,6 +137,18 @@
 
   home.activation.createScreenshotDirectory = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${pkgs.coreutils}/bin/mkdir -p "${config.home.homeDirectory}/Screenshots"
+  '';
+
+  home.activation.installSunbirdDiscord = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    discordDir="${config.home.homeDirectory}/.local/opt/discord-phoenix"
+    sunbirdLauncher="${config.home.homeDirectory}/.local/share/sunbird/sunbird"
+    if [ ! -s "$discordDir/.install-discord" ] || [ ! -x "$sunbirdLauncher" ]; then
+      if ! run ${pkgs.util-linux}/bin/setsid --wait \
+        ${sunbirdDiscordInstaller}/bin/sunbird-discord-install; then
+        echo "Sunbird Discord installation failed; rerun sunbird-discord-install after resolving the error." >&2
+        exit 1
+      fi
+    fi
   '';
 
   services.udiskie = {

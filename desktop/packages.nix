@@ -38,6 +38,9 @@ in
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
+    alsa-lib
+    libpulseaudio
+    libxkbcommon
     openssl
     stdenv.cc.cc.lib
     zlib

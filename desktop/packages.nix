@@ -43,6 +43,7 @@ in
     libxkbcommon
     openssl
     stdenv.cc.cc.lib
+    wayland
     zlib
   ];
 

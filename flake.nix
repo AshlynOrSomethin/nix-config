@@ -129,6 +129,7 @@
                   pipeweaver = final.callPackage ./packages/pipeweaver.nix {
                     src = inputs.pipeweaver;
                   };
+                  jd-gui-duo = final.callPackage ./packages/jd-gui-duo.nix { };
                 })
               ];
               home-manager.useGlobalPkgs = true;

@@ -100,7 +100,9 @@ in
     inotify-tools
     inputs.fresh.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.jj.packages.${pkgs.stdenv.hostPlatform.system}.default
+    jd-gui-duo
     jq
+    jetbrains.idea
     killall
     lazydocker
     lazygit

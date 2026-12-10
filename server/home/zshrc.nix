@@ -118,7 +118,7 @@
           print -u2 -- "SOPS GitHub token is empty; check systemctl --user status sops-nix."
           return 1
         fi
-        export NIX_CONFIG="''${NIX_CONFIG-}"$'\n'"access-tokens = github.com=$github_token"$'\n'"extra-deprecated-features = or-as-identifier"
+        export NIX_CONFIG="''${NIX_CONFIG-}"$'\n'"access-tokens = github.com=$github_token"
         export GH_TOKEN="$github_token"
         unset github_token
 
@@ -136,8 +136,8 @@
         jj commit -m 'Update NixOS configuration' &&
           jj bookmark set main -r @- &&
           jj git push --remote origin --bookmark main &&
-          nix --quiet flake update 2> >(grep -vF 'stdenv.isDarwin is deprecated' >&2) &&
-          sudo --preserve-env=NIX_CONFIG nixos-rebuild switch --quiet --flake /etc/nixos#server 2> >(grep -vF 'stdenv.isDarwin is deprecated' >&2)
+          nix --quiet flake update &&
+          sudo --preserve-env=NIX_CONFIG nixos-rebuild switch --quiet --flake /etc/nixos#server
       )
 
       mf() {

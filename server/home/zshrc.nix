@@ -151,7 +151,7 @@
 
           nix flake update &&
           jj commit -m 'Update NixOS configuration' &&
-          nh os switch /etc/nixos --hostname desktop --log-format internal-json &&
+          nh os switch /etc/nixos --hostname server --log-format internal-json &&
           jj bookmark set main -r @- &&
           jj push --remote origin --bookmark main
       )
@@ -164,7 +164,7 @@
         local orig_dir="$PWD"
         cd /etc/nixos || return 1
         git add . || { cd "$orig_dir"; return 1; }
-        sudo nixos-rebuild switch --flake /etc/nixos#desktop || { cd "$orig_dir"; return 1; }
+        sudo nixos-rebuild switch --flake /etc/nixos#server || { cd "$orig_dir"; return 1; }
         cd "$orig_dir" || return 1
         exec zsh
       }

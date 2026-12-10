@@ -19,6 +19,9 @@
 
   programs.zsh = {
     enable = true;
+    envExtra = ''
+      export LD_LIBRARY_PATH="${pkgs.lib.getLib pkgs.openssl}/lib''${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    '';
 
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;

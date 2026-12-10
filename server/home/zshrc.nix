@@ -56,7 +56,7 @@
       # --- Existing ---
       man = "tldr";
       git = "jj git";
-      jjpush = "jj bookmark set main -r @- && jj push --remote origin --bookmark main";
+      jjpush = "jj bookmark set main -r @- && jj git push --remote origin --bookmark main";
       ff = "hyfetch";
       reboot = "systemctl reboot";
       jctl = "journalctl -p 3 -xb";
@@ -153,7 +153,7 @@
           jj commit -m 'Update NixOS configuration' &&
           nh os switch /etc/nixos --hostname server --log-format internal-json &&
           jj bookmark set main -r @- &&
-          jj push --remote origin --bookmark main
+          jj git push --remote origin --bookmark main
       )
 
       mf() {

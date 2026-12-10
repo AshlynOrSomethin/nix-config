@@ -1,6 +1,8 @@
 { config, pkgs, lib, inputs, ... }:
 
 {
+  home.packages = [ pkgs.nix-output-monitor ];
+
   # --- Tools that need shell integration ---
   programs.zoxide.enable = true;        # gives you `z` and `zi`
   programs.atuin.enable = true;         # takes over Ctrl+R / up-arrow
@@ -54,7 +56,7 @@
       # --- Existing ---
       man = "tldr";
       git = "jj git";
-      jjpush = "jj bookmark set main -r @- && jj git push --remote origin --bookmark main";
+      jjpush = "jj bookmark set main -r @- && jj push --remote origin --bookmark main";
       ff = "hyfetch";
       reboot = "systemctl reboot";
       jctl = "journalctl -p 3 -xb";
@@ -76,15 +78,28 @@
       ping = "gping";
       dig = "doggo";
       http = "xh";
+      cat = "bat";
+
+      # --- Search, diffs, and utilities ---
+      ffind = "fd";
+      fuzz = "fzf";
+      dshow = "delta";
+      bench = "hyperfine";
+      wx = "watchexec";
+      extract = "ouch decompress";
+      compress = "ouch compress";
 
       # --- TUIs ---
       lg = "lazygit";
+      ld = "lazydocker";
       sctl = "systemctl-tui";
+      zj = "zellij";
+      zja = "zellij attach";
 
       # --- NixOS (nh / nvd / nix-tree) ---
-      nrs = "nh os switch /etc/nixos --hostname server";
-      nrt = "nh os test /etc/nixos --hostname server";
-      nrb = "nh os boot /etc/nixos --hostname server";
+      nrs = "nh os switch /etc/nixos --hostname desktop";
+      nrt = "nh os test /etc/nixos --hostname desktop";
+      nrb = "nh os boot /etc/nixos --hostname desktop";
       nclean = "nh clean all --keep 5";
       nixdiff = "nvd diff /run/booted-system /run/current-system";
       ntree = "nix-tree /run/current-system";
@@ -105,13 +120,16 @@
       )
       export PATH
 
+      # --- Secrets (kept outside the repo) ---
+      [ -f ~/.config/anthropic/key ] && export ANTHROPIC_API_KEY="''$(cat ~/.config/anthropic/key)"
+
       if [[ -d "$HOME/.zsh/completions" ]]; then
         fpath=("$HOME/.zsh/completions" $fpath)
       fi
 
       # --- Custom Shell Functions ---
       rebuild() (
-        setopt noxtrace noverbose
+        setopt noxtrace noverbose pipefail
         local github_token
         github_token=$(<${lib.escapeShellArg config.sops.secrets.github-token.path}) || return 1
         if [[ -z "$github_token" ]]; then
@@ -119,12 +137,10 @@
           return 1
         fi
         export NIX_CONFIG="''${NIX_CONFIG-}"$'\n'"access-tokens = github.com=$github_token"
-        export GH_TOKEN="$github_token"
         unset github_token
 
         cd /etc/nixos || return 1
         jj git fetch --remote origin &&
-          jj bookmark track main@origin &&
           jj rebase -b @ -o main@origin || return 1
         local conflicts
         conflicts=$(jj log --no-graph -r 'conflicts() & (main@origin..@)' -T commit_id) || return 1
@@ -133,11 +149,11 @@
           return 1
         fi
 
-        jj commit -m 'Update NixOS configuration' &&
+          nix flake update &&
+          jj commit -m 'Update NixOS configuration' &&
+          nh os switch /etc/nixos --hostname desktop --log-format internal-json &&
           jj bookmark set main -r @- &&
-          jj git push --remote origin --bookmark main &&
-          nix --quiet flake update &&
-          sudo --preserve-env=NIX_CONFIG nixos-rebuild switch --quiet --flake /etc/nixos#server
+          jj push --remote origin --bookmark main
       )
 
       mf() {
@@ -148,7 +164,7 @@
         local orig_dir="$PWD"
         cd /etc/nixos || return 1
         git add . || { cd "$orig_dir"; return 1; }
-        sudo nixos-rebuild switch --flake /etc/nixos#server || { cd "$orig_dir"; return 1; }
+        sudo nixos-rebuild switch --flake /etc/nixos#desktop || { cd "$orig_dir"; return 1; }
         cd "$orig_dir" || return 1
         exec zsh
       }
@@ -182,11 +198,7 @@
 
       # Fastfetch startup prompt check
       if [[ -o interactive ]] && [[ -t 1 ]] && command -v fastfetch > /dev/null 2>&1; then
-        if [[ -x "$HOME/.config/fastfetch/ffbox.sh" ]]; then
-          "$HOME/.config/fastfetch/ffbox.sh"
-        else
-          fastfetch
-        fi
+        "fastfetch"
       fi
     '';
   };

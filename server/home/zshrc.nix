@@ -97,9 +97,9 @@
       zja = "zellij attach";
 
       # --- NixOS (nh / nvd / nix-tree) ---
-      nrs = "nh os switch /etc/nixos --hostname desktop";
-      nrt = "nh os test /etc/nixos --hostname desktop";
-      nrb = "nh os boot /etc/nixos --hostname desktop";
+      nrs = "nh os switch /etc/nixos --hostname server";
+      nrt = "nh os test /etc/nixos --hostname server";
+      nrb = "nh os boot /etc/nixos --hostname server";
       nclean = "nh clean all --keep 5";
       nixdiff = "nvd diff /run/booted-system /run/current-system";
       ntree = "nix-tree /run/current-system";

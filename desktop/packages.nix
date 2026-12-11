@@ -102,7 +102,7 @@ in
     inputs.jj.packages.${pkgs.stdenv.hostPlatform.system}.default
     jd-gui-duo
     jq
-    jetbrains.idea
+    intellij-idea
     killall
     lazydocker
     lazygit

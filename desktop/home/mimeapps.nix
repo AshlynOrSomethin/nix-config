@@ -2,7 +2,7 @@
 {
   xdg.desktopEntries.pelican-intellij-url = {
     name = "IntelliJ IDEA URL Handler";
-    exec = "${lib.getExe pkgs.jetbrains.idea} %u";
+    exec = "${lib.getExe pkgs.intellij-idea} %u";
     type = "Application";
     terminal = false;
     noDisplay = true;

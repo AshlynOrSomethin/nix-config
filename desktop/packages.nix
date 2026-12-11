@@ -103,7 +103,6 @@ in
     jd-gui-duo
     jq
     jetbrains.idea
-    jetbrains-toolbox
     killall
     lazydocker
     lazygit

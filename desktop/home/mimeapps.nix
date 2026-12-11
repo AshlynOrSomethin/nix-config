@@ -1,5 +1,14 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
+  xdg.desktopEntries.pelican-intellij-url = {
+    name = "IntelliJ IDEA URL Handler";
+    exec = "${lib.getExe pkgs.jetbrains.idea} %u";
+    type = "Application";
+    terminal = false;
+    noDisplay = true;
+    mimeType = [ "x-scheme-handler/jetbrains" ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = lib.genAttrs [
@@ -56,7 +65,7 @@
       "text/html" = "firefox.desktop";
       "x-scheme-handler/http" = "firefox.desktop";
       "x-scheme-handler/https" = "firefox.desktop";
-      "x-scheme-handler/jetbrains" = "jetbrains-toolbox.desktop";
+      "x-scheme-handler/jetbrains" = "pelican-intellij-url.desktop";
       "x-scheme-handler/discord" = "com.discord.libdiscord.desktop";
       "x-scheme-handler/bitwarden" = "bitwarden.desktop";
       "x-scheme-handler/lunarclient" = "lunarclient.desktop";

@@ -483,11 +483,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796940719,
-        "narHash": "sha256-6lPfG9pxyuEHSH65BQCtW/0cUi1h1ZjO4kfYN9Pa62o=",
+        "lastModified": 1796951047,
+        "narHash": "sha256-Gn3Ad62+tCP6oBbFs6XH5fDlEsUIvwBMtYCw4Y33AKk=",
         "owner": "sinelaw",
         "repo": "fresh",
-        "rev": "47bd0ca9e92f1b4767d3559fc905ec7b014f04f8",
+        "rev": "1ea9389f3775bded90b83efd1075aac76ad43d9f",
         "type": "github"
       },
       "original": {

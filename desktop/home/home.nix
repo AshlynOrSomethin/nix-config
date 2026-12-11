@@ -66,6 +66,7 @@ in
     pipeweaver
     qbittorrent
     vesktop
+    discord    
     sunbirdDiscordInstaller
     wineWow64Packages.fonts
     (wineWow64Packages.waylandFull.override { wineRelease = "staging"; })

@@ -108,6 +108,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    intellij-open = {
+      url = "github:JuggleGaming/intellij-open/5c891d12f8ec82698bcc5fd212e7905ff2c8fca4";
+      flake = false;
+    };
+
     proxmox-nixos.url = "github:SaumonNet/proxmox-nixos";
 
     vscode-server.url = "github:nix-community/nixos-vscode-server";

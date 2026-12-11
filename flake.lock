@@ -552,6 +552,23 @@
         "type": "github"
       }
     },
+    "intellij-open": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796769835,
+        "narHash": "sha256-D3+PIs+zscZeY8tpwEkxl46+Rasu3/Y9W51ZAe5H4X4=",
+        "owner": "JuggleGaming",
+        "repo": "intellij-open",
+        "rev": "5c891d12f8ec82698bcc5fd212e7905ff2c8fca4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JuggleGaming",
+        "repo": "intellij-open",
+        "rev": "5c891d12f8ec82698bcc5fd212e7905ff2c8fca4",
+        "type": "github"
+      }
+    },
     "jj": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -877,6 +894,7 @@
         "dux-files": "dux-files",
         "fresh": "fresh",
         "home-manager": "home-manager_2",
+        "intellij-open": "intellij-open",
         "jj": "jj",
         "nix-flatpak": "nix-flatpak",
         "nix-vscode-extensions": "nix-vscode-extensions",
@@ -1099,11 +1117,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1796929616,
-        "narHash": "sha256-d4VIivVLazlvGeDl6EdH6lpM0u5bfW67xCUyDxoqfjI=",
+        "lastModified": 1796947246,
+        "narHash": "sha256-QpMy8AEsPkrj3vuNMymGGp3qxPvOIJ7C/InI7WRzF+M=",
         "owner": "noctalia-dev",
         "repo": "umbriel",
-        "rev": "e7455184b6ea4bc13fa10360d49672580de75218",
+        "rev": "c67264f5cf34432e5b988457c3fda0b30214fd7e",
         "type": "github"
       },
       "original": {

@@ -16,6 +16,7 @@ let
   ];
   panelPath = lib.makeBinPath panelTools;
   panelHome = "${panel.runtimeLocation}/storage";
+  intellijOpenSource = toString inputs.intellij-open;
   # Pelican builds theme assets at runtime; preserve them between deployments.
   rebuildPanelAssets = pkgs.writeShellScript "pelican-panel-rebuild-assets" ''
     set -euo pipefail
@@ -27,9 +28,21 @@ let
     set -euo pipefail
     runtime=${lib.escapeShellArg (toString panel.runtimeLocation)}
     source=${lib.escapeShellArg "${panelPackage}/share/php/pelican-panel"}
+    pluginSource=${lib.escapeShellArg intellijOpenSource}
     marker="$runtime/storage/.deployed-panel-package"
 
     ${pkgs.coreutils}/bin/mkdir -p "$runtime"/{bootstrap/cache,storage/app/private,storage/app/public,storage/framework/cache,storage/framework/sessions,storage/framework/testing,storage/framework/views,storage/logs,public/build,plugins}
+    pluginTarget="$runtime/plugins/intellij-open"
+    pluginMeta=""
+    if [ -f "$pluginTarget/plugin.json" ]; then
+      pluginMeta="$(${pkgs.jq}/bin/jq -c '.meta // {}' "$pluginTarget/plugin.json")"
+    fi
+    ${pkgs.coreutils}/bin/mkdir -p "$pluginTarget"
+    ${pkgs.rsync}/bin/rsync -a --delete "$pluginSource/" "$pluginTarget/"
+    if [ -n "$pluginMeta" ] && [ "$pluginMeta" != "{}" ]; then
+      ${pkgs.jq}/bin/jq --argjson meta "$pluginMeta" '. + {meta: $meta}' "$pluginTarget/plugin.json" > "$pluginTarget/plugin.json.tmp"
+      ${pkgs.coreutils}/bin/mv "$pluginTarget/plugin.json.tmp" "$pluginTarget/plugin.json"
+    fi
     ${pkgs.rsync}/bin/rsync -a --delete \
       --exclude='/.env' --exclude='/storage' --exclude='/database/database.sqlite' \
       --exclude='/plugins' --exclude='/node_modules' --exclude='/public/build' \

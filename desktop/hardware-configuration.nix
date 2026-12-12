@@ -35,5 +35,4 @@
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
   networking.hostName = "desktop";
-  users.users.ashlyn.extraGroups = lib.mkAfter [ "vboxusers" ];
 }

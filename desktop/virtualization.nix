@@ -1,12 +1,13 @@
 { pkgs, ... }:
 
 {
-  virtualisation.virtualbox.host = {
+  virtualisation.libvirtd = {
     enable = true;
-    enableKvm = true;
-    addNetworkInterface = false;
-    enableExtensionPack = true;
   };
+
+  programs.virt-manager.enable = true;
+
+  users.users.ashlyn.extraGroups = [ "libvirtd" "kvm" ];
 
   virtualisation.podman = {
     enable = true;

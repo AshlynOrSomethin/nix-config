@@ -1,7 +1,7 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
-  environment.systemPackages = with pkgs; [ 
+  environment.systemPackages = with pkgs; [
     flatpak-builder
     appstream
   ];
@@ -10,12 +10,23 @@
     enable = true;
     update.onActivation = true;
 
+    # mkOptionDefault keeps the default flathub remote
+    remotes = lib.mkOptionDefault [
+      {
+        name = "flatpark";
+        location = "PASTE_FLATPARK_FLATPAKREPO_URL_HERE";
+      }
+    ];
+
     packages = [
       "io.github.kolunmi.Bazaar"
       "com.github.tchx84.Flatseal"
       "org.kde.Sdk//6.10"
       "com.usebottles.bottles"
-      "io.github.wyze3306.BedrockOnLinux"
+      {
+        appId = "io.github.wyze3306.BedrockOnLinux";
+        origin = "flatpark";
+      }
     ];
   };
 }

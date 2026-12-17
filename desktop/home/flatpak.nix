@@ -14,7 +14,7 @@
     remotes = lib.mkOptionDefault [
       {
         name = "flatpark";
-        location = "PASTE_FLATPARK_FLATPAKREPO_URL_HERE";
+        location = "https://dl.flatpark.org/flatpark.flatpakrepo";
       }
     ];
 

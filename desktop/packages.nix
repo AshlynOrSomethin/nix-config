@@ -100,6 +100,7 @@ in
     inotify-tools
     inputs.fresh.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.jj.packages.${pkgs.stdenv.hostPlatform.system}.default
+    antigravity-cli
     jd-gui-duo
     jq
     intellij-idea

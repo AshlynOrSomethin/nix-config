@@ -601,11 +601,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797882771,
-        "narHash": "sha256-GDf92ySMBfqxe+BEk8ZOVZc2rdGpdTW4jlMJYl5P8ZA=",
+        "lastModified": 1797892155,
+        "narHash": "sha256-mHFMgkGPD9tPnOTVNBt1bfbXeh8R1tACCFdpDL36JNk=",
         "owner": "jj-vcs",
         "repo": "jj",
-        "rev": "ce793cb03e1ae2a95b105a42b423dd7e764f4aa7",
+        "rev": "b33b694dbbb47aa2acf389fb36b0edde1679058f",
         "type": "github"
       },
       "original": {
@@ -851,11 +851,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797762153,
-        "narHash": "sha256-grsOrfeI7auXxmd5Xg3PIWDFnoS5FYEsMImNDWpaFAo=",
+        "lastModified": 1797885550,
+        "narHash": "sha256-9JFXmAOZkY19CnAzHvSFdrpADeQLf+eb53537TOT1yY=",
         "owner": "prismlauncher",
         "repo": "PrismLauncher",
-        "rev": "4ecd732a012a914871bb7ef59c49fdb2f705ddb4",
+        "rev": "40dc36e340238f6966c5f343d2ecd05712079fbc",
         "type": "github"
       },
       "original": {

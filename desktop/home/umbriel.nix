@@ -38,12 +38,12 @@
                 };
         "HDMI-A-1" = {
           mode = "1920x1080@164.990";
-          position = [ 1280 1024 ];
+          position = [ 2360 1024 ];
           focus_at_startup = true;
         };
         "HDMI-A-2" = {
           mode = "1360x768@60.015";
-          position = [ 3200 1336 ];
+          position = [ 4280 1336 ];
         };
       };
 

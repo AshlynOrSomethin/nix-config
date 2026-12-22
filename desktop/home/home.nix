@@ -86,6 +86,7 @@ in
     pear-desktop
     peazip
     pipeweaver
+    prismlauncher
     qbittorrent
     sops
     sunbirdDiscordInstaller
@@ -96,7 +97,6 @@ in
     yabridgectl
     yt-dlp
     yt-dlg
-    inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
     (writeShellApplication {
       name = "screenshot-annotate";
       runtimeInputs = [

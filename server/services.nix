@@ -211,13 +211,17 @@ in
   # --- Media & Application Services (Jellyfin, Audiobookshelf, Forgejo, SearXNG, qBittorrent) ---
   services.jellyfin = {
     enable = true;
-    package = pkgs.jellyfin.overrideAttrs (old: {
-      makeWrapperArgs = map (arg:
-        if arg == "--webdir=${pkgs.jellyfin-web}/share/jellyfin-web"
-        then "--webdir=/var/lib/jellyfin/web"
-        else arg
-      ) old.makeWrapperArgs;
-    });
+    package = pkgs.symlinkJoin {
+      name = "jellyfin-${pkgs.jellyfin.version}";
+      paths = [ pkgs.jellyfin ];
+      meta.mainProgram = "jellyfin";
+      postBuild = ''
+        rm "$out/bin/jellyfin"
+        substitute ${pkgs.jellyfin}/bin/jellyfin "$out/bin/jellyfin" \
+          --replace-fail "--webdir=${pkgs.jellyfin-web}/share/jellyfin-web" "--webdir=/var/lib/jellyfin/web"
+        chmod +x "$out/bin/jellyfin"
+      '';
+    };
     openFirewall = true;
     dataDir = "/var/lib/jellyfin/data";
     configDir = "/var/lib/jellyfin";

@@ -1,4 +1,4 @@
-{ config, lib, pkgs, inputs, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
@@ -53,7 +53,6 @@ in
   boot.initrd.kernelModules = [ "amdgpu" ];
 
   services.bootvine.enable = true;
-  services.bootvine.kmscon.enable = false;
   boot.consoleLogLevel = 3;
   boot.kernelParams = [
     "quiet"
@@ -81,13 +80,7 @@ in
     };
   };
 
-  services.displayManager.cosmic-greeter = {
-    enable = true;
-    package = inputs.cosmic-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      # The installer requires the daemon binary from the Cargo workspace.
-      cargoBuildFlags = (old.cargoBuildFlags or []) ++ [ "--workspace" ];
-    });
-  };
+  services.displayManager.cosmic-greeter.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.cosmic-greeter.enableGnomeKeyring = true;
   security.polkit.enablePkexecWrapper = true;

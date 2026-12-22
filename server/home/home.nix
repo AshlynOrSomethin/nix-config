@@ -122,10 +122,8 @@
       zja = "zellij attach";
 
       # --- NixOS (nh / nvd / nix-tree) ---
-      nrs = "nh os switch /etc/nixos --hostname server";
       nrt = "nh os test /etc/nixos --hostname server";
       nrb = "nh os boot /etc/nixos --hostname server";
-      nclean = "nh clean all --keep 5";
       nixdiff = "nvd diff /run/booted-system /run/current-system";
       ntree = "nix-tree /run/current-system";
     };
@@ -177,21 +175,13 @@
           nix flake update &&
           jj commit -m 'Update NixOS configuration' &&
           nh os switch /etc/nixos --hostname server --log-format internal-json &&
+          nh clean all --keep 1 --elevation-strategy /run/wrappers/bin/sudo &&
           jj bookmark set main -r @- &&
           jj git push --remote origin --bookmark main
       )
 
       mf() {
         sudo $(fc -ln -1)
-      }
-
-      nixzsh() {
-        local orig_dir="$PWD"
-        cd /etc/nixos || return 1
-        git add . || { cd "$orig_dir"; return 1; }
-        sudo nixos-rebuild switch --flake /etc/nixos#server || { cd "$orig_dir"; return 1; }
-        cd "$orig_dir" || return 1
-        exec zsh
       }
 
       # --- External Toolchains & Shell Environment Files ---

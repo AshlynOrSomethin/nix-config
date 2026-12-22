@@ -273,7 +273,6 @@ in
   };
 
   # programs.niri.enable = true;
-  # programs.niri.package = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri;
   programs.umbriel.enable = true;
   programs.dank-material-shell = {
     enable = true;
@@ -417,6 +416,7 @@ in
     ffmpeg
     firefox
     flatpak-builder
+    fresh-editor
     fuzzel
     fzf
     gcc
@@ -441,11 +441,10 @@ in
     hyfetch
     hyperfine
     inotify-tools
-    inputs.fresh.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.jj.packages.${pkgs.stdenv.hostPlatform.system}.default
     intellij-idea
     jd-gui-duo
     jq
+    jujutsu
     killall
     lazydocker
     lazygit

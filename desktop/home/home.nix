@@ -32,7 +32,6 @@ in
     # ./niri.nix
     inputs.dux-files.homeModules.dux-files
     inputs.sops-nix.homeManagerModules.sops
-    inputs.umbriel.homeModules.default
   ];
 
   # --- Secrets (SOPS) ---
@@ -98,7 +97,6 @@ in
     yt-dlp
     yt-dlg
     inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
-    #inputs.serein.packages.${pkgs.stdenv.hostPlatform.system}.serein
     (writeShellApplication {
       name = "screenshot-annotate";
       runtimeInputs = [
@@ -128,81 +126,79 @@ in
   ];
 
   # --- XDG Config Files (Rofi, VS Code, Ghostty, MIME) ---
-  xdg.configFile = {
-    "rofi/launchers/type-7".source = "${inputs.rofi-themes}/files/launchers/type-7";
-    "rofi/colors".source           = "${inputs.rofi-themes}/files/colors";
-    "Code/User/settings.json".text = builtins.toJSON {
-      "terminal.integrated.fontFamily" = "'JetBrainsMono Nerd Font'";
-      "workbench.colorTheme" = "Modern Purple Theme Dark";
-      "workbench.colorCustomizations" = {
-        "terminal.background" = "#0f0028";
-        "terminal.foreground" = "#dddddd";
-        "terminal.selectionBackground" = "#37323c";
-        "terminalCursor.foreground" = "#8c91fa";
-        "terminal.ansiBlack" = "#230046";
-        "terminal.ansiRed" = "#7d1625";
-        "terminal.ansiGreen" = "#337e6f";
-        "terminal.ansiYellow" = "#7f6f49";
-        "terminal.ansiBlue" = "#4f4a7f";
-        "terminal.ansiMagenta" = "#5a3f7f";
-        "terminal.ansiCyan" = "#58777f";
-        "terminal.ansiWhite" = "#736e7d";
-        "terminal.ansiBrightBlack" = "#372d46";
-        "terminal.ansiBrightRed" = "#e05167";
-        "terminal.ansiBrightGreen" = "#52e0c4";
-        "terminal.ansiBrightYellow" = "#e0c386";
-        "terminal.ansiBrightBlue" = "#8e87e0";
-        "terminal.ansiBrightMagenta" = "#a776e0";
-        "terminal.ansiBrightCyan" = "#9ad4e0";
-        "terminal.ansiBrightWhite" = "#8c91fa";
-      };
+  xdg.configFile."rofi/launchers/type-7".source = "${inputs.rofi-themes}/files/launchers/type-7";
+  xdg.configFile."rofi/colors".source           = "${inputs.rofi-themes}/files/colors";
+  xdg.configFile."Code/User/settings.json".text = builtins.toJSON {
+    "terminal.integrated.fontFamily" = "'JetBrainsMono Nerd Font'";
+    "workbench.colorTheme" = "Modern Purple Theme Dark";
+    "workbench.colorCustomizations" = {
+      "terminal.background" = "#0f0028";
+      "terminal.foreground" = "#dddddd";
+      "terminal.selectionBackground" = "#37323c";
+      "terminalCursor.foreground" = "#8c91fa";
+      "terminal.ansiBlack" = "#230046";
+      "terminal.ansiRed" = "#7d1625";
+      "terminal.ansiGreen" = "#337e6f";
+      "terminal.ansiYellow" = "#7f6f49";
+      "terminal.ansiBlue" = "#4f4a7f";
+      "terminal.ansiMagenta" = "#5a3f7f";
+      "terminal.ansiCyan" = "#58777f";
+      "terminal.ansiWhite" = "#736e7d";
+      "terminal.ansiBrightBlack" = "#372d46";
+      "terminal.ansiBrightRed" = "#e05167";
+      "terminal.ansiBrightGreen" = "#52e0c4";
+      "terminal.ansiBrightYellow" = "#e0c386";
+      "terminal.ansiBrightBlue" = "#8e87e0";
+      "terminal.ansiBrightMagenta" = "#a776e0";
+      "terminal.ansiBrightCyan" = "#9ad4e0";
+      "terminal.ansiBrightWhite" = "#8c91fa";
     };
-    "ghostty/config.ghostty".text = ''
-      # Color Palette: Lavandula
-
-      # Core colors
-      foreground = #dddddd
-      background = #0f0028
-      selection-foreground = #736e7d
-      selection-background = #37323c
-
-      # Cursor
-      cursor-color = #8c91fa
-      cursor-text = #050014
-
-      # Transparency
-      background-opacity = 0.90
-
-      # ANSI colors (0-7 normal, 8-15 bright)
-      palette = 0=#230046
-      palette = 1=#7d1625
-      palette = 2=#337e6f
-      palette = 3=#7f6f49
-      palette = 4=#4f4a7f
-      palette = 5=#5a3f7f
-      palette = 6=#58777f
-      palette = 7=#736e7d
-      palette = 8=#372d46
-      palette = 9=#e05167
-      palette = 10=#52e0c4
-      palette = 11=#e0c386
-      palette = 12=#8e87e0
-      palette = 13=#a776e0
-      palette = 14=#9ad4e0
-      palette = 15=#8c91fa
-
-      # Bell: disable everything
-      bell-features = no-audio,no-system,no-attention,no-title,no-border
-
-      # Reload config with F5
-      keybind = f5=reload_config
-      keybind = performable:ctrl+c=copy_to_clipboard:plain
-      keybind = ctrl+shift+c=copy_to_clipboard:plain
-      keybind = ctrl+v=paste_from_clipboard
-    '';
-    # Overwrite the pre-existing unmanaged mimeapps.list.
-    "mimeapps.list".force = true;
   };
+  xdg.configFile."ghostty/config.ghostty".text = ''
+    # Color Palette: Lavandula
+
+    # Core colors
+    foreground = #dddddd
+    background = #0f0028
+    selection-foreground = #736e7d
+    selection-background = #37323c
+
+    # Cursor
+    cursor-color = #8c91fa
+    cursor-text = #050014
+
+    # Transparency
+    background-opacity = 0.90
+
+    # ANSI colors (0-7 normal, 8-15 bright)
+    palette = 0=#230046
+    palette = 1=#7d1625
+    palette = 2=#337e6f
+    palette = 3=#7f6f49
+    palette = 4=#4f4a7f
+    palette = 5=#5a3f7f
+    palette = 6=#58777f
+    palette = 7=#736e7d
+    palette = 8=#372d46
+    palette = 9=#e05167
+    palette = 10=#52e0c4
+    palette = 11=#e0c386
+    palette = 12=#8e87e0
+    palette = 13=#a776e0
+    palette = 14=#9ad4e0
+    palette = 15=#8c91fa
+
+    # Bell: disable everything
+    bell-features = no-audio,no-system,no-attention,no-title,no-border
+
+    # Reload config with F5
+    keybind = f5=reload_config
+    keybind = performable:ctrl+c=copy_to_clipboard:plain
+    keybind = ctrl+shift+c=copy_to_clipboard:plain
+    keybind = ctrl+v=paste_from_clipboard
+  '';
+  # Overwrite the pre-existing unmanaged mimeapps.list.
+  xdg.configFile."mimeapps.list".force = true;
 
   # --- Desktop Entries & MIME Associations ---
   xdg.desktopEntries.pelican-intellij-url = {
@@ -298,9 +294,7 @@ in
   '';
 
   # --- Umbriel Window Manager ---
-  programs.umbriel = {
-    enable = true;
-    settings = {
+  xdg.configFile."umbriel/config.toml".source = (pkgs.formats.toml { }).generate "umbriel-config.toml" {
       general = {
         show_cheatsheet = false;
       };
@@ -527,7 +521,6 @@ in
         "Ctrl+Alt+Delete" = "session-quit";
         "Mod+Shift+P" = "dpms-off";
       };
-    };
   };
 
   home.sessionVariables = {
@@ -629,10 +622,8 @@ in
       zja = "zellij attach";
 
       # --- NixOS (nh / nvd / nix-tree) ---
-      nrs = "nh os switch /etc/nixos --hostname desktop";
       nrt = "nh os test /etc/nixos --hostname desktop";
       nrb = "nh os boot /etc/nixos --hostname desktop";
-      nclean = "nh clean all --keep 5";
       nixdiff = "nvd diff /run/booted-system /run/current-system";
       ntree = "nix-tree /run/current-system";
     };
@@ -683,23 +674,15 @@ in
 
           nix flake update &&
           jj commit -m 'Update NixOS configuration' &&
-	  nh os switch /etc/nixos --hostname desktop --log-format internal-json \
+          nh os switch /etc/nixos --hostname desktop --log-format internal-json \
             --elevation-program /run/wrappers/bin/sudo &&
+          nh clean all --keep 1 --elevation-strategy /run/wrappers/bin/sudo &&
           jj bookmark set main -r @- &&
           jj push --remote origin --bookmark main
       )
 
       mf() {
         sudo $(fc -ln -1)
-      }
-
-      nixzsh() {
-        local orig_dir="$PWD"
-        cd /etc/nixos || return 1
-        git add . || { cd "$orig_dir"; return 1; }
-        sudo nixos-rebuild switch --flake /etc/nixos#desktop || { cd "$orig_dir"; return 1; }
-        cd "$orig_dir" || return 1
-        exec zsh
       }
 
       # --- External Toolchains & Shell Environment Files ---

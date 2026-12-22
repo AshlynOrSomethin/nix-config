@@ -1,4 +1,4 @@
-{ lib, pkgs, inputs, ... }:
+{ lib, pkgs, ... }:
 
 {
   imports = [
@@ -123,6 +123,7 @@
     efibootmgr
     eza
     fastfetch
+    fresh-editor
     fuzzel
     gh
     ghostty
@@ -137,9 +138,8 @@
     gst_all_1.gstreamer
     hyfetch
     inotify-tools
-    inputs.fresh.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.jj.packages.${pkgs.stdenv.hostPlatform.system}.default
     jq
+    jujutsu
     killall
     lazygit
     libargon2

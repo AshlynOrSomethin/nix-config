@@ -31,27 +31,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    fresh = {
-      url = "github:sinelaw/fresh";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";           # branch must match your nixpkgs
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    jj = {
-      url = "github:jj-vcs/jj";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    # niri = {
-    #   url = "github:niri-wm/niri";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    umbriel.url = "github:noctalia-dev/umbriel";
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
@@ -88,16 +71,6 @@
       flake = false;
     };
 
-    satty = {
-      url = "github:Satty-org/Satty/main";
-      flake = false;
-    };
-
-    serein = {
-      url = "github:ViceVerse-cz/Serein";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -131,9 +104,6 @@
             {
               nixpkgs.overlays = [
                 (final: prev: {
-                  pipeweaver = final.callPackage ./packages/pipeweaver.nix {
-                    src = inputs.pipeweaver;
-                  };
                   jd-gui-duo = final.callPackage ./packages/jd-gui-duo.nix { };
                 })
               ];
@@ -154,9 +124,17 @@
         configuration = ./desktop/default.nix;
         home = ./desktop/home/home.nix;
         extraModules = [
+          {
+            nixpkgs.overlays = [
+              (final: prev: {
+                pipeweaver = final.callPackage ./packages/pipeweaver.nix {
+                  src = inputs.pipeweaver;
+                };
+              })
+            ];
+          }
           inputs.bootvine.nixosModules.default
           chaotic.nixosModules.cachyos-eac
-          inputs.umbriel.nixosModules.default
           dms.nixosModules.dank-material-shell
           qylock.nixosModules.default
           nix-flatpak.nixosModules.nix-flatpak

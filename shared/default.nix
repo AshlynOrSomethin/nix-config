@@ -119,8 +119,14 @@ in
     options = sshfsOptions ++ [ "port=2022" ];
   };
 
-  fileSystems."/mount/PulsarBedwars" = {
+  fileSystems."/mount/PulsarHub" = {
     device = "ashlyn.d8899e2b@pulsar.ltd:/";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions ++ [ "port=2022" ];
+  };
+
+  fileSystems."/mount/PulsarBedwars" = {
+    device = "ashlyn.bf3c01df@pulsar.ltd:/";
     fsType = "fuse.sshfs";
     options = sshfsOptions ++ [ "port=2022" ];
   };

@@ -13,6 +13,31 @@ let
   diffutilsReplacementName =
     "diffuutils"
     + builtins.concatStringsSep "" (builtins.genList (_: "_") (builtins.stringLength pkgs.diffutils.version));
+  sshfsOptions = [
+    "_netdev"
+    "noauto"
+    "x-systemd.automount"
+    "x-systemd.idle-timeout=10min"
+    "x-systemd.mount-timeout=30s"
+    "IdentityFile=/home/ashlyn/.ssh/id_ed25519"
+    "UserKnownHostsFile=/home/ashlyn/.ssh/known_hosts"
+    "StrictHostKeyChecking=yes"
+    "BatchMode=yes"
+    "IdentitiesOnly=yes"
+    "IdentityAgent=none"
+    "ConnectTimeout=15"
+    "ServerAliveInterval=15"
+    "ServerAliveCountMax=3"
+    "reconnect"
+    "allow_other"
+    "default_permissions"
+    "uid=1000"
+    "gid=100"
+    "umask=077"
+    "nodev"
+    "nosuid"
+    "noexec"
+  ];
 in
 {
   # --- System, Nix & Overlays ---
@@ -73,31 +98,37 @@ in
   fileSystems."/mount/xali" = {
     device = "ashlyn@xali.host:/home/ashlyn";
     fsType = "fuse.sshfs";
-    options = [
-      "_netdev"
-      "noauto"
-      "x-systemd.automount"
-      "x-systemd.idle-timeout=10min"
-      "x-systemd.mount-timeout=30s"
-      "IdentityFile=/home/ashlyn/.ssh/id_ed25519"
-      "UserKnownHostsFile=/home/ashlyn/.ssh/known_hosts"
-      "StrictHostKeyChecking=yes"
-      "BatchMode=yes"
-      "IdentitiesOnly=yes"
-      "IdentityAgent=none"
-      "ConnectTimeout=15"
-      "ServerAliveInterval=15"
-      "ServerAliveCountMax=3"
-      "reconnect"
-      "allow_other"
-      "default_permissions"
-      "uid=1000"
-      "gid=100"
-      "umask=077"
-      "nodev"
-      "nosuid"
-      "noexec"
-    ];
+    options = sshfsOptions;
+  };
+
+  fileSystems."/mount/pulsar" = {
+    device = "ashlyn@pulsar.ltd:/home/ashlyn";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions;
+  };
+
+  fileSystems."/mount/PulsarProxy" = {
+    device = "ashlyn.ae52fc19@pulsar.ltd:/";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions ++ [ "port=2022" ];
+  };
+
+  fileSystems."/mount/PulsarKitPvP" = {
+    device = "ashlyn.f1bc778c@pulsar.ltd:/";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions ++ [ "port=2022" ];
+  };
+
+  fileSystems."/mount/PulsarBedwars" = {
+    device = "ashlyn.d8899e2b@pulsar.ltd:/";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions ++ [ "port=2022" ];
+  };
+
+  fileSystems."/mount/PulsarCreative" = {
+    device = "ashlyn.26f6c618@pulsar.ltd:/";
+    fsType = "fuse.sshfs";
+    options = sshfsOptions ++ [ "port=2022" ];
   };
 
   # --- Rust Coreutils & sudo-rs ---

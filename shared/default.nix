@@ -94,6 +94,9 @@ in
   # --- Shells ---
   programs.zsh.enable = true;
 
+  # --- Common Tools ---
+  environment.systemPackages = [ pkgs.usbutils ]; # provides lsusb
+
   # --- Remote Mounts (SSHFS) ---
   fileSystems."/mount/xali" = {
     device = "ashlyn@xali.host:/home/ashlyn";

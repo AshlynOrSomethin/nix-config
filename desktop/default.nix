@@ -46,6 +46,7 @@ in
     ../shared/puressh.nix
     ./hardware-configuration.nix
     ./packages.nix
+    ./shield-controller.nix
   ];
 
   # --- Boot & Kernel ---

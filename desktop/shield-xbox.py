@@ -22,6 +22,7 @@ from evdev import AbsInfo, InputDevice, UInput, ecodes as e, ff, list_devices
 
 SHIELD_VENDOR = 0x0955
 SHIELD_PRODUCT = 0x7214
+MEDIA_PRODUCT = 0x72FF  # id of our virtual media-keys device (must differ)
 POLL_SECONDS = 2.0
 
 # Shield evdev button -> Xbox 360 (xpad) button
@@ -176,39 +177,49 @@ async def pump_rumble(pad, haptics):
 
 
 async def run_session(src, haptics):
-    pad = UInput(
-        XBOX_CAPS,
-        name="Microsoft X-Box 360 pad",
-        vendor=0x045E,
-        product=0x028E,
-        version=0x0114,
-        bustype=e.BUS_USB,
-    )
-    media = UInput(
-        {e.EV_KEY: list(MEDIA_KEYS)},
-        name="SHIELD Controller Media Keys",
-        vendor=SHIELD_VENDOR,
-        product=SHIELD_PRODUCT,
-        bustype=e.BUS_USB,
-    )
+    # Grab first: if another program already holds the controller this fails
+    # with EBUSY before any virtual device exists (no flapping pads).
     src.grab()
-    log(f"remapping {src.name} ({src.path}) -> Xbox 360 pad ({pad.device.path})")
-    tasks = [
-        asyncio.ensure_future(pump_input(src, pad, media)),
-        asyncio.ensure_future(pump_rumble(pad, haptics)),
-    ]
+    pad = media = None
     try:
-        # The first task to finish (device unplugged) ends the session.
-        done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-        for task in done:
-            task.result()
+        pad = UInput(
+            XBOX_CAPS,
+            name="Microsoft X-Box 360 pad",
+            vendor=0x045E,
+            product=0x028E,
+            version=0x0114,
+            bustype=e.BUS_USB,
+        )
+        # Deliberately NOT 0955:7214: the udev rule hiding the real controller
+        # from unprivileged programs matches that id, and the media keys must
+        # stay usable by the desktop session.
+        media = UInput(
+            {e.EV_KEY: list(MEDIA_KEYS)},
+            name="SHIELD Controller Media Keys",
+            vendor=SHIELD_VENDOR,
+            product=MEDIA_PRODUCT,
+            bustype=e.BUS_USB,
+        )
+        log(f"remapping {src.name} ({src.path}) -> Xbox 360 pad ({pad.device.path})")
+        tasks = [
+            asyncio.ensure_future(pump_input(src, pad, media)),
+            asyncio.ensure_future(pump_rumble(pad, haptics)),
+        ]
+        try:
+            # The first task to finish (device unplugged) ends the session.
+            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            for task in done:
+                task.result()
+        finally:
+            for task in tasks:
+                task.cancel()
     finally:
-        for task in tasks:
-            task.cancel()
         with contextlib.suppress(OSError):
             src.ungrab()
-        pad.close()
-        media.close()
+        if pad is not None:
+            pad.close()
+        if media is not None:
+            media.close()
 
 
 def main():

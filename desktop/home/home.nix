@@ -64,7 +64,7 @@ in
   };
 
   services.udiskie = {
-    enable = true;
+    enable = false;
     settings = {
       # workaround for
       # https://github.com/nix-community/home-manager/issues/632

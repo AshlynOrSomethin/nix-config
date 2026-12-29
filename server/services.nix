@@ -83,6 +83,148 @@ let
       printf 'Saved backup: %s\n' "$destination/$name"
     '';
   };
+
+  # --- qBittorrent Config & Password Helper ---
+  qbittorrentPasswordHashFile = "/var/lib/secrets/qbittorrent-password-hash";
+  qbittorrentBaseConfig = pkgs.writeText "qBittorrent.conf" (lib.generators.toINI { } {
+    LegalNotice.Accepted = true;
+    BitTorrent."Session\\DefaultSavePath" = "/media/sda/Downloads";
+    Preferences = {
+      "WebUI\\Address" = "127.0.0.1";
+      "WebUI\\Port" = 8085;
+      "WebUI\\Username" = "ashlyn";
+      "WebUI\\AlternativeUIEnabled" = true;
+      "WebUI\\RootFolder" = "${pkgs.vuetorrent}/share/vuetorrent";
+    };
+  });
+  qbittorrentRenderConfig = pkgs.writeShellApplication {
+    name = "qbittorrent-render-config";
+    runtimeInputs = [ pkgs.coreutils pkgs.python3 ];
+    text = ''
+      umask 077
+      if [ ! -d /media/sda/Downloads ]; then
+        install -d -o ashlyn -g users /media/sda/Downloads
+      fi
+
+      config_dir=/var/lib/qBittorrent/qBittorrent/config
+      install -d -m 755 -o ashlyn -g users "$config_dir"
+
+      python3 - \
+        ${lib.escapeShellArg qbittorrentBaseConfig} \
+        ${lib.escapeShellArg qbittorrentPasswordHashFile} \
+        "$config_dir/qBittorrent.conf" <<'EOF'
+      import grp
+      import os
+      import pwd
+      import re
+      import sys
+      import tempfile
+
+      base_path, secret_path, dest_path = sys.argv[1:4]
+      with open(base_path, "r", encoding="utf-8") as handle:
+          lines = handle.read().splitlines()
+
+      password_line = None
+      if os.path.exists(secret_path):
+          with open(secret_path, "r", encoding="utf-8") as handle:
+              raw = handle.read().strip()
+          if raw.startswith("WebUI\\Password_PBKDF2="):
+              raw = raw.split("=", 1)[1].strip()
+          if len(raw) >= 2 and raw[0] == '"' and raw[-1] == '"':
+              raw = raw[1:-1]
+          if not re.fullmatch(r"@ByteArray\([A-Za-z0-9+/=]+:[A-Za-z0-9+/=]+\)", raw):
+              sys.exit(
+                  f"Invalid qBittorrent PBKDF2 hash in {secret_path}; "
+                  "expected @ByteArray(<base64-salt>:<base64-hash>). "
+                  "Run 'sudo qbittorrent-set-password' to regenerate it."
+              )
+          password_line = f'WebUI\\Password_PBKDF2="{raw}"'
+      else:
+          print(
+              f"WARNING: {secret_path} does not exist; starting qBittorrent without a persistent WebUI password. "
+              "Run 'sudo qbittorrent-set-password' to configure one.",
+              file=sys.stderr,
+          )
+
+      output = []
+      inserted = False
+      for line in lines:
+          output.append(line)
+          if password_line is not None and not inserted and line.strip() == "[Preferences]":
+              output.append(password_line)
+              inserted = True
+
+      if password_line is not None and not inserted:
+          output.extend(["", "[Preferences]", password_line])
+
+      uid = pwd.getpwnam("ashlyn").pw_uid
+      gid = grp.getgrnam("users").gr_gid
+      dest_dir = os.path.dirname(dest_path)
+      fd, tmp_path = tempfile.mkstemp(prefix=".qBittorrent.conf.", dir=dest_dir)
+      try:
+          os.fchmod(fd, 0o600)
+          os.fchown(fd, uid, gid)
+          with os.fdopen(fd, "w", encoding="utf-8") as handle:
+              handle.write("\n".join(output) + "\n")
+          os.replace(tmp_path, dest_path)
+      except Exception:
+          os.unlink(tmp_path)
+          raise
+      EOF
+    '';
+  };
+  qbittorrentSetPassword = pkgs.writeShellApplication {
+    name = "qbittorrent-set-password";
+    runtimeInputs = [ pkgs.coreutils pkgs.python3 pkgs.systemd ];
+    text = ''
+      if [ "$(id -u)" -ne 0 ]; then
+        echo "Run as root: sudo qbittorrent-set-password" >&2
+        exit 1
+      fi
+
+      python3 - ${lib.escapeShellArg qbittorrentPasswordHashFile} <<'EOF'
+      import base64
+      import getpass
+      import hashlib
+      import os
+      import sys
+      import tempfile
+
+      target = sys.argv[1]
+      password = getpass.getpass("New qBittorrent WebUI password: ")
+      if not password:
+          sys.exit("Password cannot be empty.")
+      confirm = getpass.getpass("Confirm password: ")
+      if password != confirm:
+          sys.exit("Passwords do not match.")
+
+      salt = os.urandom(16)
+      dk = hashlib.pbkdf2_hmac("sha512", password.encode("utf-8"), salt, 100000)
+      value = f"@ByteArray({base64.b64encode(salt).decode()}:{base64.b64encode(dk).decode()})\n"
+
+      parent = os.path.dirname(target)
+      os.makedirs(parent, mode=0o700, exist_ok=True)
+      fd, tmp_path = tempfile.mkstemp(prefix=".qbittorrent-password-hash.", dir=parent)
+      try:
+          os.fchmod(fd, 0o600)
+          with os.fdopen(fd, "w", encoding="utf-8") as handle:
+              handle.write(value)
+          os.replace(tmp_path, target)
+      except Exception:
+          os.unlink(tmp_path)
+          raise
+
+      print(f"Wrote PBKDF2 password hash to {target}")
+      EOF
+
+      if systemctl is-active --quiet qbittorrent.service; then
+        systemctl restart qbittorrent.service
+        echo "Restarted qbittorrent.service"
+      else
+        echo "Start or restart qbittorrent.service to apply the new password."
+      fi
+    '';
+  };
 in
 {
   # --- Proxmox VE Module, Overlay & Cache (disabled) ---
@@ -103,6 +245,7 @@ in
 
   environment.systemPackages = [
     pkgs.jellyfin-ffmpeg
+    qbittorrentSetPassword
     vaultwardenBackupSetup
     vaultwardenBackup
   ];
@@ -274,18 +417,6 @@ in
       disable-logging = true;
       workers = 2;
       threads = 2;
-    };
-  };
-
-  home-manager.users.ashlyn.xdg.configFile."qBittorrent/qBittorrent.conf".text = lib.generators.toINI { } {
-    LegalNotice.Accepted = true;
-    BitTorrent."Session\\DefaultSavePath" = "/media/sda/Downloads";
-    Preferences = {
-      "WebUI\\Address" = "127.0.0.1";
-      "WebUI\\Port" = 8085;
-      "WebUI\\Username" = "ashlyn";
-      "WebUI\\AlternativeUIEnabled" = true;
-      "WebUI\\RootFolder" = "${pkgs.vuetorrent}/share/vuetorrent";
     };
   };
 
@@ -557,14 +688,12 @@ in
       requires = [ "media-access.service" ];
       after = [ "media-access.service" ];
       restartTriggers = [
-        config.home-manager.users.ashlyn.xdg.configFile."qBittorrent/qBittorrent.conf".source
+        qbittorrentBaseConfig
+        qbittorrentRenderConfig
       ];
-      preStart = ''
-        ${pkgs.coreutils}/bin/mkdir -p /media/sda/Downloads
-        ${pkgs.coreutils}/bin/install -Dm600 \
-          ${config.home-manager.users.ashlyn.xdg.configFile."qBittorrent/qBittorrent.conf".source} \
-          /var/lib/qBittorrent/qBittorrent/config/qBittorrent.conf
-      '';
+      serviceConfig.ExecStartPre = [
+        "+${lib.getExe qbittorrentRenderConfig}"
+      ];
     };
 
     vaultwarden-backup = {

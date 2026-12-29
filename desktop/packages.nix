@@ -389,7 +389,6 @@ in
   # --- System Packages ---
   environment.systemPackages = with pkgs; [
     # CLI, desktop & media tools
-    alpaca
     antigravity-cli
     appstream
     atuin

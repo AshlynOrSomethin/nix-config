@@ -94,6 +94,11 @@ in
   users.groups.nginx.gid = config.ids.gids.nginx;
   users.users.caddy.extraGroups = [ "nginx" ];
 
+  security.acme = {
+    acceptTerms = true;
+    certs."pulsar.ltd".webroot = "/var/lib/acme/acme-challenge";
+  };
+
   systemd.services.caddy.serviceConfig = {
     RuntimeDirectory = "caddy";
     RuntimeDirectoryMode = "0750";
@@ -120,11 +125,23 @@ in
     '';
 
     virtualHosts = {
-      # --- pulsar apex (automatic ACME HTTPS) ---
-      "pulsar.ltd".extraConfig = ''
-        tls force_automate
-        redir https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROutSM0llXeSMRUPCenshNjvJGChk61g8mVvzImzRYGefpYRQDul6WMgg&s=10 302
+      # --- pulsar apex (Let's Encrypt via security.acme so it gets its own cert tag) ---
+      "http://pulsar.ltd".extraConfig = ''
+        handle /.well-known/acme-challenge/* {
+          root * /var/lib/acme/acme-challenge
+          file_server
+        }
+        handle {
+          redir https://{host}{uri} 308
+        }
       '';
+
+      "pulsar.ltd" = {
+        useACMEHost = "pulsar.ltd";
+        extraConfig = ''
+          redir https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROutSM0llXeSMRUPCenshNjvJGChk61g8mVvzImzRYGefpYRQDul6WMgg&s=10 302
+        '';
+      };
 
       # --- Core Active Services ---
       "audiobookshelf.pulsar.ltd" = mkProxy "127.0.0.1:13378";

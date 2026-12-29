@@ -152,6 +152,7 @@ in
       "grimmory.pulsar.ltd" = mkProxy "127.0.0.1:6060";
       "iqbit.pulsar.ltd" = mkProxy "127.0.0.1:8082";
       "jellyfin.pulsar.ltd" = mkProxy "127.0.0.1:8096";
+      "jenkins.pulsar.ltd" = mkProxy "127.0.0.1:8081";
       "qbittorrent.pulsar.ltd" = mkProxy "127.0.0.1:8085";
       "vuetorrent.pulsar.ltd" = mkProxy "127.0.0.1:8085";
       "search.pulsar.ltd" = mkProxy "127.0.0.1:8842";

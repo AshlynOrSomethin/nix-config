@@ -24,6 +24,7 @@ let
     FreshRSS = "http://127.0.0.1:9900/";
     Grimmory = "http://127.0.0.1:6060/api/v1/healthcheck";
     iQbit = "http://127.0.0.1:8082/";
+    Jenkins = "http://127.0.0.1:8081/login";
     "Pelican Panel" = "http://127.0.0.1:8080/";
     SearXNG = "http://127.0.0.1:8842/healthz";
   };
@@ -293,6 +294,31 @@ in
     user = "ashlyn";
     group = "users";
     webuiPort = 8085;
+  };
+
+  services.jenkins = {
+    enable = true;
+    listenAddress = "127.0.0.1";
+    port = 8081;
+    javaPackage = pkgs.zulu25;
+    packages = with pkgs; [
+      bash
+      coreutils
+      curl
+      gh
+      git
+      gnutar
+      gzip
+      jq
+      nix
+      nodejs
+      openssh
+      stdenv
+      unzip
+      yarn
+      zip
+      zulu25
+    ];
   };
 
   # --- Monitoring (Gatus) ---

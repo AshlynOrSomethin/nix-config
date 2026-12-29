@@ -9,6 +9,7 @@
     ./caddy.nix
     ./docker.nix
     ./pelican.nix
+    ./github-runners.nix
   ];
 
   # --- Boot & Users ---

@@ -122,6 +122,7 @@ in
     virtualHosts = {
       # --- pulsar apex (automatic ACME HTTPS) ---
       "pulsar.ltd".extraConfig = ''
+        tls force_automate
         redir https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROutSM0llXeSMRUPCenshNjvJGChk61g8mVvzImzRYGefpYRQDul6WMgg&s=10 302
       '';
 

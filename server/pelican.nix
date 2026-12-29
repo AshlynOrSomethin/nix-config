@@ -131,6 +131,16 @@ in
     pelican-panel-queue = {
       path = panelTools;
       environment.HOME = panelHome;
+      requires = [ "redis-pelican.service" ];
+      after = [ "redis-pelican.service" ];
+    };
+    pelican-panel-schedule = {
+      requires = [ "redis-pelican.service" ];
+      after = [ "redis-pelican.service" ];
+    };
+    phpfpm-pelican-panel = {
+      requires = [ "redis-pelican.service" ];
+      after = [ "redis-pelican.service" ];
     };
     podman-pelican-network = {
       description = "Create the Podman network for Wings";

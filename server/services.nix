@@ -301,6 +301,7 @@ in
     listenAddress = "127.0.0.1";
     port = 8081;
     javaPackage = pkgs.zulu25;
+    plugins = import ./jenkins-plugins.nix { inherit (pkgs) fetchurl; };
     packages = with pkgs; [
       bash
       coreutils
@@ -308,8 +309,10 @@ in
       gh
       git
       gnutar
+      gradle
       gzip
       jq
+      maven
       nix
       nodejs
       openssh

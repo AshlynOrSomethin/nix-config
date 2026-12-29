@@ -85,12 +85,21 @@ in
 
   services.pelican-panel = {
     enable = true;
-    nginx.enable = true;
+    nginx.enable = false;
   };
 
-  services.phpfpm.pools.${panel.phpfpm.poolName}.phpEnv = {
-    HOME = panelHome;
-    PATH = panelPath;
+  services.phpfpm.pools.${panel.phpfpm.poolName} = {
+    phpEnv = {
+      HOME = panelHome;
+      PATH = panelPath;
+    };
+    settings = {
+      "listen.owner" = lib.mkForce config.services.caddy.user;
+      "listen.group" = lib.mkForce config.services.caddy.group;
+      "listen.mode" = lib.mkForce "0660";
+      "php_value[upload_max_filesize]" = "100M";
+      "php_value[post_max_size]" = "100M";
+    };
   };
 
   services.wings = {

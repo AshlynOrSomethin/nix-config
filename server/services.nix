@@ -106,8 +106,7 @@ in
     vaultwardenBackup
   ];
 
-  # --- Core Host Services (Nginx, SSH, Audio, Redis/Valkey, VS Code Server) ---
-  services.nginx.enable = true;
+  # --- Core Host Services (SSH, Audio, Redis/Valkey, VS Code Server) ---
 
   services.udisks2.enable = true;
   services.fprintd.enable = true;
@@ -327,13 +326,6 @@ in
         conditions = [ "[CONNECTED] == true" ];
       }];
     };
-  };
-
-  services.nginx.virtualHosts."uptime.pulsar.ltd" = {
-    forceSSL = true;
-    sslCertificate = "/etc/ssl/pulsar.ltd/pulsar.ltd.pem";
-    sslCertificateKey = "/etc/ssl/pulsar.ltd/pulsar.ltd.key";
-    locations."/".proxyPass = "http://127.0.0.1:3001";
   };
 
   # --- Proxmox VE (disabled) ---

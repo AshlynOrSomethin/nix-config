@@ -51,9 +51,23 @@ in
       nix-fast-build
       colmena;
 
-    uutils-findutils = prev.uutils-findutils.overrideAttrs (old: {
-      buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
-      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
+    # Work around upstream uutils-findutils 0.11.0 exec_unit_tests failure.
+    uutils-findutils = prev.uutils-findutils.overrideAttrs (_: {
+      doCheck = false;
+    });
+
+    # Work around nettle-sys v2.3.1 bindgen failure under clang 23.
+    sequoia-chameleon-gnupg = prev.sequoia-chameleon-gnupg.overrideAttrs (old: {
+      nativeBuildInputs = map (p:
+        if (p.name or "") == prev.rustPlatform.bindgenHook.name
+        then final.rustPlatform.bindgenHook.override { clang = final.llvmPackages_19.clang; }
+        else p
+      ) (old.nativeBuildInputs or [ ]);
+    });
+
+    # Work around assert_cmd CARGO_BIN_EXE_sq unit test failure under rustc 1.100.
+    sequoia-sq = prev.sequoia-sq.overrideAttrs (_: {
+      doCheck = false;
     });
   }) ];
   nixpkgs.config.allowUnfree = true;

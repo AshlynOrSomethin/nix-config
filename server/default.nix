@@ -6,7 +6,7 @@
     ../shared/puressh.nix
     ./hardware-configuration.nix
     ./services.nix
-    ./nginx/nginx.nix
+    ./caddy.nix
     ./docker.nix
     ./pelican.nix
   ];

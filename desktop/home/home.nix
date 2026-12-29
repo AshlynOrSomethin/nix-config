@@ -32,6 +32,7 @@ in
     # ./niri.nix
     inputs.dux-files.homeModules.dux-files
     inputs.sops-nix.homeManagerModules.sops
+    ../../shared/jellyscan.nix
   ];
 
   # --- Secrets (SOPS) ---

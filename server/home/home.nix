@@ -4,6 +4,7 @@
 
   imports = [
     inputs.sops-nix.homeManagerModules.sops
+    ../../shared/jellyscan.nix
   ];
 
   # --- Secrets (SOPS) ---

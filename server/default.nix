@@ -103,7 +103,11 @@
   };
 
   programs.nix-ld.enable = true;
-  programs.nix-ld.libraries = [ pkgs.openssl ];
+  programs.nix-ld.libraries = [
+    pkgs.fontconfig
+    pkgs.freetype
+    pkgs.openssl
+  ];
 
   programs.gnupg.agent = {
     enable = true;

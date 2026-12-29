@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   tokenFile = "/var/lib/secrets/github-runner-token";
@@ -17,15 +17,16 @@ let
   playwrightChromiumRevision = pkgs.playwright-driver.browsersJSON."chromium-headless-shell".revision;
   playwrightHeadlessShell = "${playwrightBrowsers}/chromium_headless_shell-${playwrightChromiumRevision}/chrome-headless-shell-linux64/chrome-headless-shell";
 
-  mkOrgRunner = org: {
+  pulsarRunnerCount = 6;
+  pulsarRunnerIndices = lib.range 1 pulsarRunnerCount;
+
+  mkOrgRunner = { org, name ? "pulsar-${org}", workDir ? "${runnerRoot}/${org}" }: {
     enable = true;
     url = "https://github.com/${org}";
-    name = "pulsar-${org}";
-    inherit tokenFile;
+    inherit name tokenFile workDir;
     replace = true;
     user = "ashlyn";
     group = "users";
-    workDir = "${runnerRoot}/${org}";
     extraLabels = [ "nixos" "pulsar" org ];
     extraEnvironment = {
       PLAYWRIGHT_BROWSERS_PATH = "${playwrightBrowsers}";
@@ -41,6 +42,7 @@ let
       gawk
       gh
       git
+      glibc.bin
       gnutar
       gzip
       jq
@@ -54,6 +56,18 @@ let
     ];
     serviceOverrides = {
       ProtectHome = false;
+      # Allow Chromium's sandbox (Playwright) to drop capabilities via capset(2).
+      SystemCallFilter = lib.mkForce [
+        "~@clock"
+        "~@cpu-emulation"
+        "~@module"
+        "~@mount"
+        "~@obsolete"
+        "~@raw-io"
+        "~@reboot"
+        "~setdomainname"
+        "~sethostname"
+      ];
     };
   };
 in
@@ -62,12 +76,18 @@ in
 
   systemd.tmpfiles.rules = [
     "d ${runnerRoot} 0755 ashlyn users -"
-    "d ${runnerRoot}/PulsarMC 0755 ashlyn users -"
     "d ${runnerRoot}/Xalitoria 0755 ashlyn users -"
-  ];
+  ] ++ map (n: "d ${runnerRoot}/PulsarMC-${toString n} 0755 ashlyn users -") pulsarRunnerIndices;
 
-  services.github-runners = {
-    PulsarMC = mkOrgRunner "PulsarMC";
-    Xalitoria = mkOrgRunner "Xalitoria";
-  };
+  services.github-runners =
+    lib.listToAttrs (
+      map (n: lib.nameValuePair "PulsarMC-${toString n}" (mkOrgRunner {
+        org = "PulsarMC";
+        name = "pulsar-PulsarMC-${toString n}";
+        workDir = "${runnerRoot}/PulsarMC-${toString n}";
+      })) pulsarRunnerIndices
+    )
+    // {
+      Xalitoria = mkOrgRunner { org = "Xalitoria"; };
+    };
 }

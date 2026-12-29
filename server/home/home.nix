@@ -16,6 +16,7 @@
 
   # --- Home Packages & Services ---
   home.packages = with pkgs; [
+    antigravity-cli
     age
     nix-output-monitor
     sops

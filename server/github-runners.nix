@@ -29,6 +29,11 @@ let
     group = "users";
     extraLabels = [ "nixos" "pulsar" org ];
     extraEnvironment = {
+      DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
+      TESTCONTAINERS_RYUK_DISABLED = "true";
+      GRADLE_USER_HOME = "${workDir}/.gradle";
+      GRADLE_OPTS = "-Duser.home=${workDir}";
+      MAVEN_OPTS = "-Duser.home=${workDir} -Dmaven.repo.local=${workDir}/.m2/repository";
       PLAYWRIGHT_BROWSERS_PATH = "${playwrightBrowsers}";
       PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1";

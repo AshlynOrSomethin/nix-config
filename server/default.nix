@@ -24,6 +24,7 @@
   };
 
   users.users.ashlyn = {
+    linger = true;
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAA... ashlyn@nixos"
     ];

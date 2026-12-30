@@ -88,6 +88,16 @@ let
       file_server browse
     '';
   };
+
+  reactBackendPorts = [ 9697 9698 9699 9700 ];
+  reactBackendForwarders = lib.listToAttrs (map (port:
+    lib.nameValuePair "http://10.245.0.1:${toString port}" {
+      extraConfig = ''
+        bind 10.245.0.1
+        reverse_proxy 192.168.1.2:${toString port}
+      '';
+    }
+  ) reactBackendPorts);
 in
 {
   # Keep the nginx group (GID 60) so /etc/ssl/pulsar.ltd remains readable by Caddy and Wings.
@@ -104,6 +114,9 @@ in
     RuntimeDirectoryMode = "0750";
     ExecStartPre = [ "+${pipeweaverAuthSync}" ];
   };
+
+  # Allow Caddy to bind 10.245.0.1 (pelican-pod0) before the first Wings container creates the bridge.
+  boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
 
   services.caddy = {
     enable = true;
@@ -124,7 +137,7 @@ in
       }
     '';
 
-    virtualHosts = {
+    virtualHosts = reactBackendForwarders // {
       # --- pulsar apex (Let's Encrypt via security.acme so it gets its own cert tag) ---
       "http://pulsar.ltd".extraConfig = ''
         handle /.well-known/acme-challenge/* {

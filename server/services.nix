@@ -311,7 +311,8 @@ in
     enableTCPIP = true;
     initdbArgs = [ "--locale=en_US.UTF-8" ];
     settings = {
-      listen_addresses = lib.mkForce "*";
+      # Bind explicitly to avoid colliding with luckperms-podman-postgresql.socket (10.245.0.1:5432).
+      listen_addresses = lib.mkForce "127.0.0.1,192.168.1.2";
       port = 5432;
       ssl = true;
       ssl_cert_file = "/var/lib/postgresql/ssl/server.crt";

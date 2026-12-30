@@ -154,6 +154,7 @@ in
       "jellyfin.pulsar.ltd" = mkProxy "127.0.0.1:8096";
       "jenkins.pulsar.ltd" = mkProxy "127.0.0.1:8081";
       "qbittorrent.pulsar.ltd" = mkProxy "127.0.0.1:8085";
+      "react.pulsar.ltd" = mkProxy "192.168.1.2:9696";
       "vuetorrent.pulsar.ltd" = mkProxy "127.0.0.1:8085";
       "search.pulsar.ltd" = mkProxy "127.0.0.1:8842";
       "uptime.pulsar.ltd" = mkProxy "127.0.0.1:3001";

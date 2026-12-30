@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the available Minecraft realms on the Pulsar Network (OnlyHit). Connect at pulsar.ltd.">
+  <meta name="theme-color" content="#05060f">
+  <title>Pulsar Network — Servers</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <div class="nebula nebula-a" aria-hidden="true"></div>
+  <div class="nebula nebula-b" aria-hidden="true"></div>
+  <div class="nebula nebula-c" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="pulsar-dot" aria-hidden="true"></span>
+        <span>pulsar.ltd</span>
+      </a>
+      <div class="status-pill" id="network-status" role="status" aria-live="polite">
+        <span class="status-led" aria-hidden="true"></span>
+        <span id="status-text">Java Network</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="emblem" aria-hidden="true">
+          <span class="ring ring-outer"></span>
+          <span class="ring ring-inner"></span>
+          <span class="beam"></span>
+          <span class="core"></span>
+        </div>
+
+        <p class="eyebrow">OnlyHit Network</p>
+        <h1>Pulsar</h1>
+        <p class="lead">
+          Four Minecraft realms orbiting one proxy. Connect once, hop freely between arenas, matches, and builds.
+        </p>
+
+        <div class="join-box">
+          <div class="join-address">
+            <span class="join-label">Server Address</span>
+            <code id="server-ip">pulsar.ltd</code>
+          </div>
+          <button class="copy-btn" id="copy-ip" type="button" aria-label="Copy server address pulsar.ltd">
+            <span id="copy-label">Copy IP</span>
+          </button>
+        </div>
+
+        <div class="hero-meta">
+          <span>Java Edition</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span id="player-count">500 max network slots</span>
+          <span class="sep" aria-hidden="true">&middot;</span>
+          <span>Port 25565</span>
+        </div>
+      </section>
+
+      <section class="servers" aria-labelledby="servers-heading">
+        <div class="section-head">
+          <h2 id="servers-heading">Available Servers</h2>
+          <p>Type the command in-game or pick a portal from the Hub.</p>
+        </div>
+
+        <div class="server-grid">
+          <article class="card card-hub">
+            <div class="card-top">
+              <span class="sector">SECTOR 01</span>
+              <span class="tag">Lobby</span>
+            </div>
+            <h3>Hub</h3>
+            <p>The central station connecting every realm on the network. Land here, grab your bearings, and warp out.</p>
+            <div class="card-foot">
+              <code>/hub</code>
+              <span class="mode">Lobby</span>
+            </div>
+          </article>
+
+          <article class="card card-kitpvp">
+            <div class="card-top">
+              <span class="sector">SECTOR 02</span>
+              <span class="tag tag-hot">Arena</span>
+            </div>
+            <h3>KitPvP</h3>
+            <p>Fast-paced arena combat with custom kits, enchantments, and nonstop action built for up to 100 fighters.</p>
+            <div class="card-foot">
+              <code>/server kitpvp</code>
+              <span class="mode">100 slots</span>
+            </div>
+          </article>
+
+          <article class="card card-bedwars">
+            <div class="card-top">
+              <span class="sector">SECTOR 03</span>
+              <span class="tag tag-cyan">Team PvP</span>
+            </div>
+            <h3>Bedwars</h3>
+            <p>Guard your bed, gather resources across floating islands, and knock rival squads out of orbit.</p>
+            <div class="card-foot">
+              <code>/server bedwars</code>
+              <span class="mode">Matches</span>
+            </div>
+          </article>
+
+          <article class="card card-creative">
+            <div class="card-top">
+              <span class="sector">SECTOR 04</span>
+              <span class="tag tag-violet">Sandbox</span>
+            </div>
+            <h3>Creative</h3>
+            <p>Unlimited blocks and open skies for testing redstone, sculpting bases, and building whatever comes to mind.</p>
+            <div class="card-foot">
+              <code>/server creative</code>
+              <span class="mode">Creative</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="howto" aria-labelledby="howto-heading">
+        <h2 id="howto-heading">Quick Launch</h2>
+        <ol class="steps">
+          <li>
+            <span class="step-num">1</span>
+            <div>
+              <strong>Open Minecraft: Java Edition</strong>
+              <p>Head to Multiplayer and select <em>Add Server</em>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">2</span>
+            <div>
+              <strong>Enter <code>pulsar.ltd</code></strong>
+              <p>Leave the default port (<code>25565</code>) and connect to the proxy.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num">3</span>
+            <div>
+              <strong>Pick your realm</strong>
+              <p>Jump straight from the Hub or run <code>/server &lt;name&gt;</code> anytime.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2026 pulsar.ltd &middot; OnlyHit Network</span>
+      <span class="footer-note">See you among the stars.</span>
+    </footer>
+  </div>
+
+  <script src="/space.js" defer></script>
+</body>
+</html>

@@ -152,7 +152,10 @@ in
       "pulsar.ltd" = {
         useACMEHost = "pulsar.ltd";
         extraConfig = ''
-          redir https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROutSM0llXeSMRUPCenshNjvJGChk61g8mVvzImzRYGefpYRQDul6WMgg&s=10 302
+          import security_headers
+          encode zstd gzip
+          root * ${./pulsar-site}
+          file_server
         '';
       };
 

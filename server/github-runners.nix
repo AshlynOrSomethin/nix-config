@@ -53,6 +53,7 @@ let
       jq
       maven
       nodejs
+      patch
       python3
       unzip
       yarn

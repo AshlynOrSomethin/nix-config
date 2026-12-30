@@ -501,11 +501,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798152528,
-        "narHash": "sha256-tcW6w1S+jmLQsN+wtmB1BOyDqYRaU4IRqe/4ZmWWrsY=",
+        "lastModified": 1798606972,
+        "narHash": "sha256-MFLBJtBroIvIUEz9GS8oY+9WvfvcGZ2eZJCG12EH/kk=",
         "owner": "AshlynOrSomethin",
         "repo": "nix-pelican-panel",
-        "rev": "12c7d6de38de6ceae0af0d06e8ff1a7d95768304",
+        "rev": "1bb1c94075504b25403f3166c559c257fe14b4f1",
         "type": "github"
       },
       "original": {

@@ -225,6 +225,15 @@ let
       fi
     '';
   };
+
+  postgresSslSync = pkgs.writeShellScript "postgresql-sync-ssl" ''
+    set -euo pipefail
+    src="/var/lib/acme/pulsar.ltd"
+    dst="/var/lib/postgresql/ssl"
+    ${pkgs.coreutils}/bin/install -d -m 700 -o postgres -g postgres "$dst"
+    ${pkgs.coreutils}/bin/install -m 644 -o postgres -g postgres "$src/fullchain.pem" "$dst/server.crt"
+    ${pkgs.coreutils}/bin/install -m 600 -o postgres -g postgres "$src/key.pem" "$dst/server.key"
+  '';
 in
 {
   # --- Proxmox VE Module, Overlay & Cache (disabled) ---
@@ -299,10 +308,15 @@ in
     enable = true;
     package = pkgs.postgresql_16;
     dataDir = "/var/lib/postgresql/16";
-    enableTCPIP = false;
+    enableTCPIP = true;
     initdbArgs = [ "--locale=en_US.UTF-8" ];
     settings = {
-      listen_addresses = lib.mkForce "";
+      listen_addresses = lib.mkForce "*";
+      port = 5432;
+      ssl = true;
+      ssl_cert_file = "/var/lib/postgresql/ssl/server.crt";
+      ssl_key_file = "/var/lib/postgresql/ssl/server.key";
+      ssl_min_protocol_version = "TLSv1.2";
       max_connections = 250;
       timezone = "UTC";
       log_timezone = "UTC";
@@ -334,8 +348,15 @@ in
       local bitmagnet bitmagnet scram-sha-256
       local freshrss freshrss scram-sha-256
       local s14_minecraft s14_minecraft scram-sha-256
+      hostssl all all 0.0.0.0/0 scram-sha-256
+      hostssl all all ::/0 scram-sha-256
     '';
   };
+
+  security.acme.certs."pulsar.ltd".postRun = ''
+    ${postgresSslSync}
+    systemctl try-reload-or-restart postgresql.service || true
+  '';
 
   services.postgresqlBackup = {
     enable = true;
@@ -556,7 +577,10 @@ in
 
   systemd.services = {
     # Keep the directory inode stable for containers binding the Unix socket directory.
-    postgresql.serviceConfig.RuntimeDirectoryPreserve = "yes";
+    postgresql.serviceConfig = {
+      RuntimeDirectoryPreserve = "yes";
+      ExecStartPre = lib.mkBefore [ "+${postgresSslSync}" ];
+    };
 
     jellyfin = {
       conflicts = [ "docker-jellyfin.service" ];

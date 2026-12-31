@@ -79,6 +79,7 @@ in
   home.packages = with pkgs; [
     age
     bitwarden-desktop
+    claude-code
     discord
     input-remapper
     nix-output-monitor

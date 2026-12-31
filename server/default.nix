@@ -31,6 +31,9 @@
     extraGroups = lib.mkAfter [ "podman" ];
   };
 
+  # --- Graphics ---
+  hardware.graphics.enable = true;
+
   # --- Storage, RAID & Mounts ---
   boot.swraid = {
     enable = true;

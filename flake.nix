@@ -66,10 +66,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    qylock = {
-      url = "github:Darkkal44/qylock";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Disabled: only themes SDDM, and the desktop uses cosmic-greeter. To re-enable, also
+    # uncomment its module below and programs.qylock in desktop/packages.nix.
+    # qylock = {
+    #   url = "github:Darkkal44/qylock";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
 
     rofi-themes = {
       url = "github:adi1090x/rofi";
@@ -97,7 +99,7 @@
 
   };
 
-  outputs = { chaotic, dms, dux-files, home-manager, nix-flatpak, nixpkgs, qylock, vscode-server, ... }@inputs:
+  outputs = { chaotic, dms, dux-files, home-manager, nix-flatpak, nixpkgs, vscode-server, ... }@inputs:
     let
       mkHost = { host, home, configuration, extraModules ? [ ] }:
         nixpkgs.lib.nixosSystem {
@@ -144,7 +146,7 @@
           inputs.bootvine.nixosModules.default
           chaotic.nixosModules.cachyos-eac
           dms.nixosModules.dank-material-shell
-          qylock.nixosModules.default
+          # inputs.qylock.nixosModules.default
           nix-flatpak.nixosModules.nix-flatpak
         ];
       };

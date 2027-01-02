@@ -266,11 +266,12 @@ in
     ];
 
   # --- Desktop Session & System Programs ---
-  programs.qylock = {
-    enable = true;
-    theme = "pixel-night-city";
-    quickshell.enable = false;
-  };
+  # Disabled along with the qylock input in flake.nix.
+  # programs.qylock = {
+  #   enable = true;
+  #   theme = "pixel-night-city";
+  #   quickshell.enable = false;
+  # };
 
   # programs.niri.enable = true;
   programs.umbriel.enable = true;

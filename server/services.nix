@@ -276,6 +276,11 @@ in
       MaxAuthTries = 5;
       PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };
+    # SSH key only, no passwords.
+    extraConfig = ''
+      Match User ashlyn,audi
+        PasswordAuthentication no
+    '';
   };
 
   services.pulseaudio.enable = false;

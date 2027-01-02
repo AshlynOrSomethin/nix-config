@@ -3,6 +3,9 @@
 let
   # Full sudo access and the same home configuration as ashlyn, without ashlyn's age key.
   additionalUsers = [ "audi" "ryan" "outer" ];
+  additionalUserKeys = {
+    audi = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJwMTJI6zn7bPkSHQ0fRNfLi8Jd5wonI4QPHxTqSy5ct audi@idotbox" ];
+  };
 in
 {
   imports = [
@@ -36,8 +39,9 @@ in
       ];
       extraGroups = lib.mkAfter [ "podman" ];
     };
-  } // lib.genAttrs additionalUsers (_: {
+  } // lib.genAttrs additionalUsers (user: {
     isNormalUser = true;
+    openssh.authorizedKeys.keys = additionalUserKeys.${user} or [ ];
     extraGroups = [ "wheel" ];
     shell = pkgs.zsh;
   });

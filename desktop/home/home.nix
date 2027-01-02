@@ -64,6 +64,21 @@ in
     portal.enable = true;
   };
 
+  # Replaces FetchCord's own "Start at login", which records a store path that garbage collection removes.
+  systemd.user.services.fetchcord = {
+    Unit = {
+      Description = "FetchCord: system information as Discord Rich Presence";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      ExecStart = "${lib.getExe pkgs.fetchcord} app --background --foreground";
+      Restart = "on-failure";
+      RestartSec = 15;
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   services.udiskie = {
     enable = false;
     settings = {
@@ -81,6 +96,7 @@ in
     bitwarden-desktop
     claude-code
     discord
+    fetchcord
     input-remapper
     nix-output-monitor
     papirus-icon-theme
@@ -88,7 +104,6 @@ in
     pear-desktop
     peazip
     pipeweaver
-    prismlauncher
     qbittorrent
     sops
     sunbirdDiscordInstaller
@@ -99,6 +114,7 @@ in
     yabridgectl
     yt-dlp
     yt-dlg
+    inputs.prismlauncher.packages.${pkgs.stdenv.hostPlatform.system}.prismlauncher
     (writeShellApplication {
       name = "screenshot-annotate";
       runtimeInputs = [
@@ -674,7 +690,10 @@ in
           return 1
         fi
 
-          nix flake update &&
+        if [[ "''${1-}" != --noflake ]]; then
+          nix flake update || return 1
+        fi
+
           jj commit -m 'Update NixOS configuration' &&
           nh os switch /etc/nixos --hostname desktop --log-format internal-json \
             --elevation-program /run/wrappers/bin/sudo &&
@@ -682,6 +701,11 @@ in
           jj bookmark set main -r @- &&
           jj push --remote origin --bookmark main
       )
+
+      # Same as rebuild, but keeps the current flake.lock.
+      rebuild-noflake() {
+        rebuild --noflake
+      }
 
       mf() {
         sudo $(fc -ln -1)

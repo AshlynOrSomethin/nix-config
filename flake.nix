@@ -3,8 +3,18 @@
 
   inputs = {
 
+    bootvine = {
+      url = "git+https://codeberg.org/wvhulle/bootvine";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # No nixpkgs.follows here, on purpose, so the kernel patches match the cache.
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
+
+    cosmic-greeter = {
+      url = "github:pop-os/cosmic-greeter";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/stable";
@@ -19,6 +29,11 @@
     dux-files = {
       url = "github:duxlabs-dev/dux-files";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    fetchcord = {
+      url = "github:fetchcord/FetchCord";
+      flake = false;
     };
 
     home-manager = {
@@ -44,6 +59,11 @@
     pipeweaver = {
       url = "github:pipeweaver/pipeweaver";
       flake = false;
+    };
+
+    prismlauncher = {
+      url = "github:prismlauncher/PrismLauncher";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     qylock = {
@@ -112,12 +132,16 @@
           {
             nixpkgs.overlays = [
               (final: prev: {
+                fetchcord = final.callPackage ./packages/fetchcord.nix {
+                  src = inputs.fetchcord;
+                };
                 pipeweaver = final.callPackage ./packages/pipeweaver.nix {
                   src = inputs.pipeweaver;
                 };
               })
             ];
           }
+          inputs.bootvine.nixosModules.default
           chaotic.nixosModules.cachyos-eac
           dms.nixosModules.dank-material-shell
           qylock.nixosModules.default

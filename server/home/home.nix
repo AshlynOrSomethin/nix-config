@@ -174,13 +174,21 @@
           return 1
         fi
 
-          nix flake update &&
+        if [[ "''${1-}" != --noflake ]]; then
+          nix flake update || return 1
+        fi
+
           jj commit -m 'Update NixOS configuration' &&
           nh os switch /etc/nixos --hostname server --log-format internal-json &&
           nh clean all --keep 1 --elevation-strategy /run/wrappers/bin/sudo &&
           jj bookmark set main -r @- &&
           jj git push --remote origin --bookmark main
       )
+
+      # Same as rebuild, but keeps the current flake.lock.
+      rebuild-noflake() {
+        rebuild --noflake
+      }
 
       mf() {
         sudo $(fc -ln -1)

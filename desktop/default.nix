@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
@@ -81,7 +81,13 @@ in
     };
   };
 
-  services.displayManager.cosmic-greeter.enable = true;
+  services.displayManager.cosmic-greeter = {
+    enable = true;
+    package = inputs.cosmic-greeter.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      # The installer requires the daemon binary from the Cargo workspace.
+      cargoBuildFlags = (old.cargoBuildFlags or []) ++ [ "--workspace" ];
+    });
+  };
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.cosmic-greeter.enableGnomeKeyring = true;
   security.polkit.enablePkexecWrapper = true;

@@ -42,6 +42,7 @@ in
 {
   # --- System, Nix & Overlays ---
   boot.supportedFilesystems.zfs = lib.mkForce false;
+  boot.supportedFilesystems.ntfs = true;
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_cachyos-lto-znver4;
 
   nixpkgs.overlays = [ (final: prev: {

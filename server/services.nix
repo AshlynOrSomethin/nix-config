@@ -271,7 +271,8 @@ in
       PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
-      AllowUsers = [ "ashlyn" ];
+      # Every regular account, but no service accounts.
+      AllowUsers = lib.attrNames (lib.filterAttrs (_: user: user.isNormalUser) config.users.users);
       MaxAuthTries = 5;
       PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
     };

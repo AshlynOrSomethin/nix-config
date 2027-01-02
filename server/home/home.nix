@@ -14,6 +14,8 @@
     age.keyFile = "${config.xdg.configHome}/sops/age/keys.txt";
     secrets.github-token = { };
   };
+  # This config is shared by several users; skip decryption for those without an age key.
+  systemd.user.services.sops-nix.Unit.ConditionPathExists = config.sops.age.keyFile;
 
   # --- Home Packages & Services ---
   home.packages = with pkgs; [

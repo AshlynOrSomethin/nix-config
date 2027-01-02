@@ -1,7 +1,12 @@
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
+let
+  # Full sudo access and the same home configuration as ashlyn, without ashlyn's age key.
+  additionalUsers = [ "audi" "ryan" "outer" ];
+in
 {
   imports = [
+    inputs.sops-nix.nixosModules.sops
     ../shared
     ../shared/puressh.nix
     ./hardware-configuration.nix
@@ -23,12 +28,35 @@
     efi.canTouchEfiVariables = true;
   };
 
-  users.users.ashlyn = {
-    linger = true;
-    openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAA... ashlyn@nixos"
-    ];
-    extraGroups = lib.mkAfter [ "podman" ];
+  users.users = {
+    ashlyn = {
+      linger = true;
+      openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA/KwZXt3xZDwFaOS2PGeU7EtRyATAyCWaQCwVuWTKLV ashlyn@pulsar.ltd"
+      ];
+      extraGroups = lib.mkAfter [ "podman" ];
+    };
+  } // lib.genAttrs additionalUsers (_: {
+    isNormalUser = true;
+    extraGroups = [ "wheel" ];
+    shell = pkgs.zsh;
+  });
+
+  home-manager.users = lib.genAttrs additionalUsers (_: {
+    imports = [ ./home/home.nix ];
+    home.sessionVariables.JELLYFIN_API_KEY_FILE = config.sops.secrets.jellyfin-api-key.path;
+  });
+
+  # Shares only the Jellyfin key with the additional users; the GitHub token stays ashlyn's.
+  sops = {
+    age.keyFile = "${config.users.users.ashlyn.home}/.config/sops/age/keys.txt";
+    age.sshKeyPaths = [ ];
+    gnupg.sshKeyPaths = [ ];
+    secrets.jellyfin-api-key = {
+      sopsFile = ../secrets/jellyfin-api-key.yaml;
+      group = "wheel";
+      mode = "0440";
+    };
   };
 
   # --- Graphics ---
